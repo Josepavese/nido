@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-11-28T16:33:36.259183674Z",
+  "updated_at": "2026-11-29T16:40:24.839069484Z",
   "images": [
     {
       "name": "ubuntu",
@@ -141,19 +141,19 @@
       "homepage": "https://get.opensuse.org/tumbleweed/",
       "versions": [
         {
-          "version": "Snapshot20261126",
+          "version": "Snapshot20261127",
           "aliases": [
             "Latest"
           ],
           "arch": "amd64",
-          "url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261126.qcow2",
+          "url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261127.qcow2",
           "checksum_type": "sha256",
-          "checksum": "6fb81a99cc3cdfa565db8c683ff44b7e3d8a1c6a8a585ac8320c9ac0058fe727",
-          "size_bytes": 318066176,
+          "checksum": "2595a7d34c7b473074df78c4a5a355e3b834d2e620c681d13073c430bb32e46e",
+          "size_bytes": 318045696,
           "size": "303.3 MB",
           "format": "qcow2",
-          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261126.qcow2.sha256",
-          "checksum_regex": "^6fb81a99cc3cdfa565db8c683ff44b7e3d8a1c6a8a585ac8320c9ac0058fe727$"
+          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261127.qcow2.sha256",
+          "checksum_regex": "^2595a7d34c7b473074df78c4a5a355e3b834d2e620c681d13073c430bb32e46e$"
         }
       ]
     },
