@@ -8,6 +8,7 @@
 [![CI](https://github.com/Josepavese/nido/actions/workflows/cross-platform.yml/badge.svg)](https://github.com/Josepavese/nido/actions/workflows/cross-platform.yml)
 [![npm](https://img.shields.io/npm/v/nido-mcp?style=flat-square&label=nido-mcp)](https://www.npmjs.com/package/nido-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-7777cc?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Josepavese/nido)
+[![Nido MCP server on Glama](https://glama.ai/mcp/servers/Josepavese/nido/badges/score.svg)](https://glama.ai/mcp/servers/Josepavese/nido)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ea946a?style=flat-square)](LICENSE)
 
 Give an agent a machine it can provision, use and delete. Nido runs QEMU locally,
