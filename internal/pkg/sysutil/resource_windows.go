@@ -2,8 +2,10 @@ package sysutil
 
 import (
 	"errors"
-	"golang.org/x/sys/windows"
 	"os"
+	"path/filepath"
+
+	"golang.org/x/sys/windows"
 )
 
 func openResourceFile(path string) (*os.File, error) {
@@ -24,4 +26,22 @@ func lockResourceFile(file *os.File) error {
 		return ErrResourceBusy
 	}
 	return err
+}
+
+// Move the name away while the lease is still locked. A Windows deletion can
+// otherwise keep the original pathname inaccessible until every contender has
+// closed its handle, including contenders that opened it before the deletion.
+func retireResourceFile(path string) (string, error) {
+	staging, err := os.CreateTemp(filepath.Dir(path), ".nido-retired-lease-*")
+	if err != nil {
+		return "", err
+	}
+	retired := staging.Name()
+	if err := staging.Close(); err != nil {
+		return "", errors.Join(err, os.Remove(retired))
+	}
+	if err := os.Rename(path, retired); err != nil {
+		return "", errors.Join(err, os.Remove(retired))
+	}
+	return retired, nil
 }

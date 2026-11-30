@@ -67,7 +67,7 @@ func AcquireResource(path string) (ResourceLease, error) {
 		if os.IsNotExist(err) {
 			return nil, fmt.Errorf("%w: reservation was retired during acquisition", ErrResourceBusy)
 		}
-		return nil, err
+		return nil, fmt.Errorf("open resource reservation %s: %w", path, err)
 	}
 	valid := false
 	defer func() {
@@ -111,15 +111,19 @@ func (l *resourceLease) Close() error {
 		return nil
 	}
 	info, err := l.file.Stat()
+	var retired string
 	if err == nil {
 		named, statErr := os.Lstat(l.path)
 		if statErr == nil && named.Mode().IsRegular() && os.SameFile(info, named) {
-			err = os.Remove(l.path)
+			retired, err = retireResourceFile(l.path)
 		} else if statErr != nil && !os.IsNotExist(statErr) {
 			err = statErr
 		}
 	}
 	closeErr := l.file.Close()
 	l.file = nil
+	if retired != "" {
+		return errors.Join(err, closeErr, os.Remove(retired))
+	}
 	return errors.Join(err, closeErr)
 }

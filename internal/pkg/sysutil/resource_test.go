@@ -47,6 +47,43 @@ func TestResourcePreservesUnrecognizedFile(t *testing.T) {
 		t.Fatalf("lost data: %s", data)
 	}
 }
+
+func TestResourceCanBeReacquiredWhileOldHandleIsOpen(t *testing.T) {
+	root := t.TempDir()
+	path := filepath.Join(root, "lease")
+	owner, err := AcquireResource(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer owner.Close()
+
+	// A contender may have opened this reservation just before it was retired.
+	old, err := openResourceFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer old.Close()
+	if err := owner.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	next, err := AcquireResource(path)
+	if err != nil {
+		t.Fatalf("previous handle blocked a new reservation: %v", err)
+	}
+	defer next.Close()
+
+	if err := old.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := next.Close(); err != nil {
+		t.Fatal(err)
+	}
+	entries, err := os.ReadDir(root)
+	if err != nil || len(entries) != 0 {
+		t.Fatalf("reservations left behind: %v, %v", entries, err)
+	}
+}
 func TestResourceReusesCompleteCrashMarker(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "lock")
 	os.WriteFile(path, []byte(resourceMarker), 0600)
