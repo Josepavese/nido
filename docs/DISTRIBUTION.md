@@ -301,7 +301,7 @@ MCP Registry and the directories listed in §2.8.
 
 | Where | What to submit | Cost |
 | --- | --- | --- |
-| `github.com/mcp` GitHub MCP Registry | curation request open: [github/github-mcp-server#3572](https://github.com/github/github-mcp-server/issues/3572); versions sync afterwards | free |
+| `github.com/mcp` GitHub MCP Registry | [github/github-mcp-server#3572](https://github.com/github/github-mcp-server/issues/3572#issuecomment-6858759650) closed with a referral to the [GitHub partnerships submission process](https://github.blog/ai-and-ml/generative-ai/how-to-find-install-and-manage-mcp-servers-with-the-github-mcp-registry#h-how-to-publish-your-own-mcp-server). Nido is active in the Official MCP Registry under `io.github.Josepavese/nido`. | free |
 | `punkpeye/awesome-mcp-servers` | PR open: [#17428](https://github.com/punkpeye/awesome-mcp-servers/pull/17428) (Code Execution, 🤖🤖🤖 fast-track) | free |
 | `awesome-go` | eligible now that pkg.go.dev and `go install` work; not submitted yet | free |
 | `mcp.so` | repository URL via form | free with review / $39 fast-track |
