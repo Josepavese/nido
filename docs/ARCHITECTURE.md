@@ -152,7 +152,7 @@ previous boot is hidden. CLI `nido wait`, MCP `nido_vm action=wait`, `info`,
 retry loops. Readiness is advisory observed state, not a runtime event family,
 and its diagnostics are bounded without raw guest console output.
 
-## Guest shutdown and disk snapshot ownership
+## Guest shutdown, disk snapshot and reclaim ownership
 
 `provider.VMProvider.Shutdown` owns the guest-requested poweroff path: it builds
 the provider-owned SSH arguments, requests a guest OS shutdown, waits for the
@@ -187,6 +187,21 @@ control characters and tags over 128 bytes are rejected. Per-VM provider leases
 and the underlying QEMU image lock make concurrent Nido snapshot commands fail
 busy instead of racing the image. Guest RAM, runtime state and templates remain
 outside this contract.
+
+`provider.VMProvider.Reclaim` owns the offline per-VM space-reclaim contract. It
+requires a stopped VM, validates the QCOW2 layout before mutating (refusing
+non-QCOW2, encrypted, internal snapshot or bitmap, external data-file, symbolic
+link and broken or unknown backing layouts), probes `qemu-img info` and `map`
+plus the host allocation to report an eligible bound and the required scratch,
+and rewrites only through `qemu-img convert`. The original image is replaced
+only after the candidate passes `qemu-img check` and `qemu-img compare` and is
+fsynced; with scratch on another filesystem the image is staged and re-verified
+on the VM volume before the single atomic rename. The shared per-VM image lease
+and the QEMU image lock make reclaim race-free with snapshot commands. PAL
+`sysutil.AvailableBytes` and `AllocatedBytes` own platform space observations;
+the provider never infers allocated space from file size. Data that is still
+allocated and non-zero is outside the offline contract: guest discard or
+`fstrim` must make deleted blocks read back as zeros first.
 
 ## Guest architecture ownership
 

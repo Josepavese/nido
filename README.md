@@ -169,6 +169,17 @@ nido snapshot delete agent-lab before-upgrade
 Snapshots capture disk contents only, not guest memory, and every snapshot
 operation requires a stopped VM. See [everyday workflows](docs/usage.md).
 
+When a guest deleted files but the host disk did not shrink, reclaim the blocks
+from the stopped VM:
+
+```bash
+nido reclaim agent-lab
+```
+
+`nido reclaim` reports the eligible space and required scratch before rewriting,
+refuses unsupported layouts, and keeps the original disk until the rewritten
+image is verified. See [reclaim host blocks](docs/usage.md#reclaim-host-blocks-from-a-stopped-vm).
+
 [Provisioning, ports, templates and cleanup](docs/usage.md)
 
 Watch core changes in another terminal with `nido events` or `nido events --json`.

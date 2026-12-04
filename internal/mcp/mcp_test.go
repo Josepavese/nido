@@ -64,6 +64,9 @@ func (m *mockProvider) SnapshotList(ctx context.Context, name string) ([]provide
 }
 func (m *mockProvider) SnapshotRestore(ctx context.Context, name, snapshot string) error { return nil }
 func (m *mockProvider) SnapshotDelete(ctx context.Context, name, snapshot string) error  { return nil }
+func (m *mockProvider) Reclaim(ctx context.Context, name string, opts provider.ReclaimOptions) (provider.ReclaimResult, error) {
+	return provider.ReclaimResult{ReclaimPlan: provider.ReclaimPlan{VM: name}, Rewritten: true, Verified: true}, nil
+}
 func (m *mockProvider) WaitReady(ctx context.Context, name string, timeout time.Duration) (provider.GuestReadiness, error) {
 	return provider.GuestReadiness{Ready: true, State: provider.ReadinessReady, Phase: provider.ReadinessPhaseReady}, nil
 }
@@ -168,6 +171,7 @@ func TestMCPActionsCoverCLIManifest(t *testing.T) {
 		"vm.ssh":                       {"nido_vm", "ssh"},
 		"vm.delete":                    {"nido_vm", "delete"},
 		"vm.prune":                     {"nido_vm", "prune"},
+		"vm.reclaim":                   {"nido_vm", "reclaim"},
 		"template.list":                {"nido_template", "list"},
 		"template.create":              {"nido_template", "create"},
 		"template.delete":              {"nido_template", "delete"},
@@ -582,6 +586,27 @@ func TestVMSnapshotActionsUseStoppedDiskContract(t *testing.T) {
 	missing, _ := json.Marshal(map[string]interface{}{"action": "snapshot_create", "name": "vm-a"})
 	if _, err := s.callVMTool(missing); err == nil {
 		t.Fatal("snapshot_create without snapshot_name must fail")
+	}
+}
+
+func TestVMReclaimActionUsesStoppedDiskContract(t *testing.T) {
+	s := &Server{Provider: &mockProvider{}}
+	raw, _ := json.Marshal(map[string]interface{}{"action": "reclaim", "name": "vm-a", "scratch_dir": "/tmp/scratch"})
+	result, err := s.callVMTool(raw)
+	if err != nil {
+		t.Fatalf("reclaim: %v", err)
+	}
+	payload, ok := result.(map[string]interface{})
+	if !ok || payload["action"] != "reclaim" || payload["status"] != "reclaimed" {
+		t.Fatalf("reclaim result = %#v", result)
+	}
+	plan, ok := payload["reclaim"].(provider.ReclaimResult)
+	if !ok || plan.VM != "vm-a" || !plan.Rewritten {
+		t.Fatalf("reclaim detail = %#v", payload["reclaim"])
+	}
+	missing, _ := json.Marshal(map[string]interface{}{"action": "reclaim"})
+	if _, err := s.callVMTool(missing); err == nil {
+		t.Fatal("reclaim without name must fail")
 	}
 }
 

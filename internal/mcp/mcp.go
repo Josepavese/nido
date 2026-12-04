@@ -93,13 +93,14 @@ func ToolsCatalog() []map[string]interface{} {
 		eventToolCatalog(),
 		{
 			"name":        "nido_vm",
-			"description": "Operate the VM fleet through a single high-power tool. Use actions such as list, info, create, start, stop, resume, shutdown, wait, delete, ssh, prune, config_update, port_forward, port_unforward, port_list, snapshot_create, snapshot_list, snapshot_restore, and snapshot_delete. shutdown asks the guest to power off and never force-terminates; stop is the forced host-process stop. On Linux and macOS, resume continues a paused guest in place after host storage recovers. Snapshots are disk-only, require a stopped VM, and never capture guest memory. Prefer resources like nido://fleet/vms or nido://vm/{name} for inspection when your client supports resources; use this tool for mutations or as a universal fallback.",
+			"description": "Operate the VM fleet through a single high-power tool. Use actions such as list, info, create, start, stop, resume, shutdown, wait, delete, ssh, prune, reclaim, config_update, port_forward, port_unforward, port_list, snapshot_create, snapshot_list, snapshot_restore, and snapshot_delete. shutdown asks the guest to power off and never force-terminates; stop is the forced host-process stop. On Linux and macOS, resume continues a paused guest in place after host storage recovers. Snapshots are disk-only, require a stopped VM, and never capture guest memory. reclaim rewrites one stopped VM's qcow2 disk to release host blocks and reports eligible space before mutating. Prefer resources like nido://fleet/vms or nido://vm/{name} for inspection when your client supports resources; use this tool for mutations or as a universal fallback.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
-					"action":          map[string]interface{}{"type": "string", "enum": []string{"list", "info", "create", "start", "stop", "resume", "shutdown", "wait", "delete", "ssh", "prune", "config_update", "port_forward", "port_unforward", "port_list", "snapshot_create", "snapshot_list", "snapshot_restore", "snapshot_delete"}},
+					"action":          map[string]interface{}{"type": "string", "enum": []string{"list", "info", "create", "start", "stop", "resume", "shutdown", "wait", "delete", "ssh", "prune", "reclaim", "config_update", "port_forward", "port_unforward", "port_list", "snapshot_create", "snapshot_list", "snapshot_restore", "snapshot_delete"}},
 					"name":            map[string]interface{}{"type": "string", "description": "VM name for any action that targets a specific VM."},
 					"snapshot_name":   map[string]interface{}{"type": "string", "description": "Disk snapshot tag for snapshot_create, snapshot_restore, or snapshot_delete; spaces are allowed."},
+					"scratch_dir":     map[string]interface{}{"type": "string", "description": "For action=reclaim: directory for the temporary rewritten disk; defaults to the VM directory."},
 					"template":        map[string]interface{}{"type": "string", "description": "Template name for action=create."},
 					"arch":            map[string]interface{}{"type": "string", "enum": append([]string{machine.Auto}, machine.Architectures()...), "description": "Guest ISA; omitted or auto selects the native host architecture."},
 					"image":           map[string]interface{}{"type": "string", "description": "Image tag like ubuntu:24.04 for action=create."},
@@ -245,6 +246,7 @@ func HelpPayload() map[string]interface{} {
 			"Use nido_vm action=shutdown to request guest poweroff; reserve action=stop for explicit forced host-process termination.",
 			"If a VM reports io-error on Linux or macOS, repair host storage then use nido_vm action=resume to continue the same guest.",
 			"Use nido_vm snapshot_* only on stopped VMs. Snapshots are disk-only, not guest-memory checkpoints.",
+			"Use nido_vm action=reclaim only on stopped VMs to release host blocks; it reports eligible space and required scratch before rewriting and refuses unsupported snapshot or backing layouts.",
 			"Use nido_template for template lifecycle.",
 			"Use nido_image for catalog and cache operations.",
 			"Use nido_blueprint for blueprint list, inspection, and image builds.",
@@ -452,6 +454,7 @@ func (s *Server) callVMTool(raw json.RawMessage) (interface{}, error) {
 		Action         string   `json:"action"`
 		Name           string   `json:"name"`
 		SnapshotName   string   `json:"snapshot_name"`
+		ScratchDir     string   `json:"scratch_dir"`
 		Template       string   `json:"template"`
 		Image          string   `json:"image"`
 		UserData       string   `json:"user_data"`
@@ -631,6 +634,19 @@ func (s *Server) callVMTool(raw json.RawMessage) (interface{}, error) {
 			return nil, err
 		}
 		return map[string]interface{}{"action": "prune", "removed_count": count}, nil
+	case "reclaim":
+		if args.Name == "" {
+			return nil, fmt.Errorf("name is required for action=reclaim")
+		}
+		result, err := s.Provider.Reclaim(context.Background(), args.Name, provider.ReclaimOptions{ScratchDir: args.ScratchDir})
+		if err != nil {
+			return nil, err
+		}
+		status := "unchanged"
+		if result.Rewritten {
+			status = "reclaimed"
+		}
+		return map[string]interface{}{"action": "reclaim", "name": args.Name, "status": status, "reclaim": result}, nil
 	case "config_update":
 		if fieldPresent(raw, "raw_qemu_args") && args.RawQemuArgs == nil {
 			return nil, fmt.Errorf("raw_qemu_args must be an array; use [] to clear")

@@ -33,7 +33,7 @@ Then restart the agent client so it can discover the new skill.
 
 The `nido-vm-testing` skill teaches an agent to:
 
-- use `nido doctor`, `nido images list`, `nido spawn`, `nido info --json`, `nido wait`, `nido shutdown`, `nido snapshot`, `nido ssh`, `nido template`, and `nido delete`;
+- use `nido doctor`, `nido images list`, `nido spawn`, `nido info --json`, `nido wait`, `nido shutdown`, `nido snapshot`, `nido reclaim`, `nido ssh`, `nido template`, and `nido delete`;
 - create disposable VMs for production-like tests;
 - request clean guest shutdown instead of relying on forced process termination, and keep disk snapshots as an explicit stopped-VM rollback tool;
 - provision prerequisites with `--user-data`;

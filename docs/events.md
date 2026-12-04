@@ -165,7 +165,7 @@ terminal outcome, `operation.completed` or `operation.failed`, correlated by
 
 | Actions | Invalidated resources |
 | --- | --- |
-| `vm.create`, `vm.start`, `vm.stop`, `vm.delete`, `vm.configure`, `vm.port_forward`, `vm.port_unforward`, `disk.create` | Fleet and named VM |
+| `vm.create`, `vm.start`, `vm.stop`, `vm.reclaim`, `vm.delete`, `vm.configure`, `vm.port_forward`, `vm.port_unforward`, `disk.create` | Fleet and named VM |
 | `template.create`, `template.delete` | Template fleet |
 | `image.acquire`, `blueprint.build`, `cache.remove`, `cache.prune` | Cache, image and blueprint catalogs |
 | `catalog.refresh` | Image and blueprint catalogs |
