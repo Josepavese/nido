@@ -90,6 +90,7 @@ The following commands support `--json`:
 - `delete`
 - `prune`
 - `snapshot create|list|restore|delete`
+- `reclaim <name>`
 - `template list|create|delete`
 - `image list|pull|info|remove|update`
 - `blueprint list|info|build`
@@ -180,6 +181,33 @@ Nido snapshot commands for the same VM return a busy error instead of queuing.
 `created_at` is `qemu-img`'s local date/time string. Snapshot IDs and dates are
 informational; use the snapshot `name` for restore and delete. Snapshots are
 disk-only and do not include guest memory or runtime metadata.
+
+### `reclaim <name>`
+
+`reclaim` rewrites one stopped VM's QCOW2 disk to release host blocks that do
+not hold live data. It requires a stopped VM and returns
+`ERR_RECLAIM_UNSUPPORTED` for layouts it cannot preserve (non-QCOW2, encrypted,
+internal snapshots or bitmaps, external data file, missing backing file,
+symbolic link), `ERR_RECLAIM_NO_SPACE` when measured free space is below the
+estimate, `ERR_RECLAIM_BUSY` when another Nido disk operation holds the VM, and
+`ERR_RECLAIM_FAILED` otherwise. `--scratch DIR` places the intermediate image
+on another volume.
+
+- `data.action`: `name` and `result` (`reclaimed` or `unchanged`).
+- `data.reclaim`: the plan and outcome: `vm`, `disk_path`, `format`, optional
+  `backing_path`, `virtual_size_bytes`, `allocated_bytes`, `payload_bytes`,
+  `eligible_bytes`, `estimated_after_bytes`, `scratch_dir`,
+  `scratch_required_bytes`, `scratch_free_bytes`, `disk_free_bytes`,
+  `after_bytes`, `reclaimed_bytes`, `rewritten`, `verified`, `scratch_used`.
+
+`allocated_bytes`, `payload_bytes`, `eligible_bytes` and
+`estimated_after_bytes` are preflight estimates; `reclaimed_bytes` is the host
+allocation released, measured after verification. Data clusters that already
+read as zeros are dropped by the rewrite, so the measured release can be
+larger than the estimate. The original disk is replaced only after `qemu-img check`
+and `qemu-img compare` succeed, then atomically renamed, so an interruption
+leaves the original bootable. Data the guest deleted without TRIM is reclaimed
+only when it reads back as zeros.
 
 ### `template list`
 

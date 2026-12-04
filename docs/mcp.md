@@ -82,7 +82,7 @@ well as mutations:
 | Tool | Actions |
 | --- | --- |
 | `nido_events` | `status`, `subscribe`, `unsubscribe`, `mute`, `unmute` (session controls) |
-| `nido_vm` | `list`, `info`, `create`, `start`, `stop`, `resume`, `shutdown`, `wait`, `delete`, `ssh`, `prune`, `config_update`, `port_forward`, `port_unforward`, `port_list`, `snapshot_create`, `snapshot_list`, `snapshot_restore`, `snapshot_delete` |
+| `nido_vm` | `list`, `info`, `create`, `start`, `stop`, `resume`, `shutdown`, `wait`, `delete`, `ssh`, `prune`, `reclaim`, `config_update`, `port_forward`, `port_unforward`, `port_list`, `snapshot_create`, `snapshot_list`, `snapshot_restore`, `snapshot_delete` |
 | `nido_image` | `list`, `info`, `pull`, `remove`, `refresh_catalog`, `cache_list`, `cache_info`, `cache_remove`, `cache_prune` |
 | `nido_template` | `list`, `create`, `delete` |
 | `nido_blueprint` | `list`, `info`, `build` |
@@ -166,6 +166,23 @@ trailing whitespace, path separators, control characters and tags longer than
 128 bytes are rejected. Concurrent snapshot commands for one VM return a busy
 error instead of queuing. They are not guest-memory checkpoints and do not add a
 new resource URI; use `nido://vm/{name}` to observe the VM after an operation.
+
+`reclaim` rewrites one stopped VM's QCOW2 disk to release host blocks that do
+not hold live data. Optional `scratch_dir` places the intermediate image on
+another volume:
+
+```json
+{"action":"reclaim","name":"test-lab","scratch_dir":"/mnt/fast-ssd"}
+```
+
+The result carries a `reclaim` object with the preflight plan
+(`allocated_bytes`, `payload_bytes`, `eligible_bytes`, `estimated_after_bytes`,
+`scratch_required_bytes`, scratch and VM-volume free space) and the measured
+outcome (`after_bytes`, `reclaimed_bytes`, `rewritten`, `verified`). Status is
+`reclaimed` or `unchanged`. The original disk is kept until the candidate passes
+`qemu-img check` and `qemu-img compare` and is atomically replaced. Unsupported
+layouts and insufficient space are refused before mutation; data the guest
+deleted without TRIM is only reclaimed when it reads back as zeros.
 
 Persistent raw QEMU settings follow replacement semantics:
 

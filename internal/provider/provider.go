@@ -184,6 +184,12 @@ type VMProvider interface {
 	SnapshotRestore(ctx context.Context, name, snapshot string) error
 	SnapshotDelete(ctx context.Context, name, snapshot string) error
 
+	// Reclaim rewrites one stopped VM's qcow2 disk to release host blocks that
+	// do not hold live data. It reports eligible space and required scratch
+	// before rewriting, refuses unsupported backing or snapshot layouts, and
+	// replaces the image atomically only after verifying identical content.
+	Reclaim(ctx context.Context, name string, opts ReclaimOptions) (ReclaimResult, error)
+
 	// Delete permanently removes a VM and its disk image.
 	Delete(name string) error
 

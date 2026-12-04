@@ -19,6 +19,7 @@ func buildActionRegistry(app *appContext) map[string]climeta.ActionFunc {
 		"vm.ssh":                       actionVMSSH(app),
 		"vm.delete":                    actionVMDelete(app),
 		"vm.prune":                     actionVMPrune(app),
+		"vm.reclaim":                   actionVMReclaim(app),
 		"ui.gui":                       func(cmd *cobra.Command, args []string) { cmdGUI(app) },
 		"template.list":                actionTemplateList(app),
 		"template.create":              actionTemplateCreate(app),

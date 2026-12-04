@@ -127,8 +127,8 @@ func TestSnapshotLifecycleOnStoppedDisk(t *testing.T) {
 	if err != nil || len(listed) != 0 {
 		t.Fatalf("after delete = %#v, %v", listed, err)
 	}
-	if _, err := os.Stat(filepath.Join(root, "run", name+".snapshot.lock")); !os.IsNotExist(err) {
-		t.Fatalf("snapshot lease was not retired: %v", err)
+	if _, err := os.Stat(filepath.Join(root, "run", name+".image.lock")); !os.IsNotExist(err) {
+		t.Fatalf("image lease was not retired: %v", err)
 	}
 }
 
@@ -154,12 +154,12 @@ func TestSnapshotLockRejectsConcurrentMutation(t *testing.T) {
 		t.Fatalf("create qcow2: %v", err)
 	}
 	provider := NewQemuProvider(root, nil, nil)
-	lease, err := sysutil.AcquireResource(filepath.Join(root, "run", name+".snapshot.lock"))
+	lease, err := sysutil.AcquireResource(filepath.Join(root, "run", name+".image.lock"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer lease.Close()
-	if _, err := provider.SnapshotList(context.Background(), name); err == nil || !strings.Contains(err.Error(), "another snapshot operation") {
+	if _, err := provider.SnapshotList(context.Background(), name); err == nil || !strings.Contains(err.Error(), "another disk operation") {
 		t.Fatalf("concurrent snapshot error = %v", err)
 	}
 }

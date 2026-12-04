@@ -257,6 +257,51 @@ QCOW2 file itself may not shrink until the disk is rewritten or converted.
 Snapshots are local to one VM's overlay disk and do not replace templates or a
 full backup.
 
+## Reclaim host blocks from a stopped VM
+
+Deleting files inside a guest does not always return their host blocks. Nido
+attaches virtio disks without guest discard, so a deleted file can stay
+allocated in the VM overlay until the disk is rewritten. `nido reclaim` rewrites
+one stopped VM's QCOW2 disk with `qemu-img convert`, dropping unallocated and
+zero clusters, and reports the host allocation that was actually released:
+
+```bash
+nido shutdown test-lab
+nido reclaim test-lab --json
+nido reclaim test-lab --scratch /mnt/fast-ssd
+```
+
+The command is offline and per-VM: it requires a stopped VM, never stops or
+starts one, and does not delete the VM, its metadata or its backing chain.
+Before rewriting it prints the plan: `allocated_bytes` (host blocks in use),
+`payload_bytes` (data clusters the top image holds), `eligible_bytes` (estimated
+release), `estimated_after_bytes` (worst case without zero detection),
+`scratch_required_bytes`, plus free space on the scratch directory and the VM
+volume. The measured `reclaimed_bytes` in the result is authoritative: data
+clusters that already read as zeros are also dropped, so the real release can
+differ from the estimate. `--scratch` places the intermediate image
+on another volume; it must have room for the estimated rewrite. The original
+disk stays in place until the candidate passes `qemu-img check`, matches the
+original content with `qemu-img compare`, and is flushed; replacement is one
+atomic rename, so an interruption leaves the original bootable. When the
+rewrite would not release at least 1 MiB, the original is kept and the JSON
+result is `unchanged`.
+
+Unsupported layouts are refused before any mutation: non-QCOW2 disks, encrypted
+images, internal snapshots or bitmaps (which `qemu-img convert` cannot
+preserve), external data files, symbolic links, missing backing files and
+unknown backing formats. A running VM, or a concurrent Nido disk operation on
+the same VM, is also refused. Failures use `ERR_RECLAIM_UNSUPPORTED`,
+`ERR_RECLAIM_NO_SPACE`, `ERR_RECLAIM_BUSY` or `ERR_RECLAIM_FAILED`.
+
+Reclaim reads the disk offline: data that is still allocated and non-zero
+cannot be distinguished from live guest data, so non-zero deleted data is not
+reclaimed. Zero-filled data written by the guest is reclaimed. Nido's virtio
+disks do not advertise discard, so a guest `fstrim` does not by itself release
+host blocks; overwrite deleted data with zeros inside the guest before stopping
+it, or keep the documented limitation. Snapshot deletion has the same rewrite
+limitation documented above.
+
 ## Isolation and storage
 
 The default state root is `~/.nido` (Windows: `%USERPROFILE%\.nido`). Inspect

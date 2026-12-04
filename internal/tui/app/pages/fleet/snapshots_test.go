@@ -36,6 +36,10 @@ func (p *snapshotTestProvider) SnapshotDelete(_ context.Context, _ string, snaps
 	return nil
 }
 
+func (p *snapshotTestProvider) Reclaim(context.Context, string, provider.ReclaimOptions) (provider.ReclaimResult, error) {
+	return provider.ReclaimResult{}, nil
+}
+
 func fleetWithState(prov provider.VMProvider, state string) *Fleet {
 	f := NewFleet(prov)
 	f.Sidebar.SetItems([]widget.SidebarItem{FleetItem{Name: "vm-a", State: state}})

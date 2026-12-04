@@ -329,6 +329,9 @@ func (fakeProvider) ListAccelerators() ([]hardware.Accelerator, error) { return 
 func (fakeProvider) GetUsedBackingFiles() ([]string, error)            { return nil, nil }
 func (fakeProvider) DeleteTemplate(name string, force bool) error      { return nil }
 func (fakeProvider) Prune() (int, error)                               { return 1, nil }
+func (fakeProvider) Reclaim(ctx context.Context, name string, opts provider.ReclaimOptions) (provider.ReclaimResult, error) {
+	return provider.ReclaimResult{ReclaimPlan: provider.ReclaimPlan{VM: name}, Rewritten: true, Verified: true}, nil
+}
 func (fakeProvider) ListCachedImages() ([]provider.CachedImage, error) {
 	return []provider.CachedImage{{Name: "ubuntu", Version: "24.04", Size: "1.2 GB"}}, nil
 }

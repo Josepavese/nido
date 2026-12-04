@@ -117,6 +117,13 @@ func (p *QemuProvider) SnapshotDelete(ctx context.Context, name, snapshot string
 // snapshotDisk is the single precondition for every snapshot operation. It
 // never stops the VM implicitly: a caller must choose stop or shutdown first.
 func (p *QemuProvider) snapshotDisk(name string) (string, error) {
+	return p.stoppedVMDisk(name, "snapshot operations")
+}
+
+// stoppedVMDisk validates that name owns a stopped VM and returns its disk
+// path. Snapshot and reclaim operations share it so the stopped-state contract
+// has one owner.
+func (p *QemuProvider) stoppedVMDisk(name, operation string) (string, error) {
 	if err := identifier.Validate(name); err != nil {
 		return "", err
 	}
@@ -128,7 +135,7 @@ func (p *QemuProvider) snapshotDisk(name string) (string, error) {
 		if !p.isVMProcess(name, pid) {
 			return "", fmt.Errorf("PID %d no longer belongs to VM %q", pid, name)
 		}
-		return "", fmt.Errorf("VM %q is running; stop or shutdown it before snapshot operations", name)
+		return "", fmt.Errorf("VM %q is running; stop or shutdown it before %s", name, operation)
 	}
 	disk := filepath.Join(p.RootDir, "vms", name+".qcow2")
 	if _, err := os.Stat(disk); err != nil {
@@ -190,17 +197,22 @@ func (p *QemuProvider) lockSnapshotCommand(args []string) (func(), error) {
 	if !strings.HasSuffix(base, ".qcow2") {
 		return func() {}, nil
 	}
-	vmName := strings.TrimSuffix(base, ".qcow2")
+	return p.lockImageOperation(strings.TrimSuffix(base, ".qcow2"))
+}
+
+// lockImageOperation serializes every Nido command that rewrites one VM disk.
+// It is shared by snapshot and reclaim commands so they cannot race the image.
+func (p *QemuProvider) lockImageOperation(vmName string) (func(), error) {
 	runDir := filepath.Join(p.RootDir, "run")
 	if err := os.MkdirAll(runDir, 0o755); err != nil {
-		return nil, fmt.Errorf("snapshot lock directory: %w", err)
+		return nil, fmt.Errorf("image lock directory: %w", err)
 	}
-	lease, err := sysutil.AcquireResource(filepath.Join(runDir, vmName+".snapshot.lock"))
+	lease, err := sysutil.AcquireResource(filepath.Join(runDir, vmName+".image.lock"))
 	if err != nil {
 		if errors.Is(err, sysutil.ErrResourceBusy) {
-			return nil, fmt.Errorf("another snapshot operation is using VM %q; wait and retry", vmName)
+			return nil, fmt.Errorf("%w: VM %q is in use by another disk operation; wait and retry", ErrReclaimBusy, vmName)
 		}
-		return nil, fmt.Errorf("snapshot lock: %w", err)
+		return nil, fmt.Errorf("image lock: %w", err)
 	}
 	return func() { _ = lease.Close() }, nil
 }
@@ -224,7 +236,7 @@ func snapshotOperation(args []string) string {
 }
 
 func snapshotFailureDetail(output []byte, err error) string {
-	detail := boundedSnapshotDetail(string(output))
+	detail := boundedCommandDetail(string(output))
 	if detail == "" {
 		detail = err.Error()
 	}
@@ -297,7 +309,7 @@ func parseSnapshotList(output []byte) ([]DiskSnapshot, error) {
 	return snapshots, nil
 }
 
-func boundedSnapshotDetail(text string) string {
+func boundedCommandDetail(text string) string {
 	detail := boundedReadinessDetail(text)
 	if len(detail) > 512 {
 		detail = detail[:512]

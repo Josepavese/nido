@@ -53,6 +53,7 @@ const (
 	VMStart           = "vm.start"
 	VMResume          = "vm.resume"
 	VMStop            = "vm.stop"
+	VMReclaim         = "vm.reclaim"
 	VMDelete          = "vm.delete"
 	VMConfigure       = "vm.configure"
 	VMPortForward     = "vm.port_forward"
@@ -98,7 +99,7 @@ type Source interface {
 func VMResource(name string) string { return VMResourcePrefix + url.PathEscape(name) }
 func Resources(action, name string) []string {
 	switch action {
-	case VMCreate, VMStart, VMResume, VMStop, VMDelete, VMConfigure, VMPortForward, VMPortUnforward, DiskCreate:
+	case VMCreate, VMStart, VMResume, VMStop, VMReclaim, VMDelete, VMConfigure, VMPortForward, VMPortUnforward, DiskCreate:
 		return []string{Fleet, VMResource(name)}
 	case SystemUpdate:
 		return []string{VersionResource, Images, Blueprints}

@@ -94,6 +94,11 @@ flags:
     long: timeout
     usage: "Maximum wait or shutdown timeout in seconds"
     default: 180
+  scratch:
+    type: string
+    long: scratch
+    usage: "Directory for the temporary rewritten disk (default: the VM directory)"
+    completion: files
 
 commands:
   - id: system.migrate
@@ -369,6 +374,23 @@ commands:
           max: 2
         positional_completions: ["vms", ""]
         action: snapshot.delete
+
+  - id: vm.reclaim
+    use: reclaim <name>
+    group: storage
+    short: "Reclaim host blocks from a stopped VM disk"
+    long: "Rewrite one stopped VM's qcow2 disk to release host blocks that do not hold live data. Reports eligible space and required scratch before rewriting, refuses unsupported backing or snapshot layouts, keeps the original disk until the verified rewrite is atomically replaced, and measures reclaimed host bytes. Deleted guest data is reclaimed only when it reads back as zeros; use guest-side fstrim for other deleted data."
+    examples:
+      - "nido reclaim agent-01"
+      - "nido reclaim agent-01 --scratch /mnt/scratch --json"
+    flags:
+      - name: json
+      - name: scratch
+    args:
+      min: 1
+      max: 1
+    positional_completions: ["vms"]
+    action: vm.reclaim
 
   - id: cache
     use: cache
