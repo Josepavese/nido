@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-03T09:43:38.104033449Z",
+  "updated_at": "2026-12-08T09:55:19.522446752Z",
   "images": [
     {
       "name": "ubuntu",
@@ -15,13 +15,13 @@
             "latest"
           ],
           "arch": "amd64",
-          "url": "https://cloud-images.ubuntu.com/releases/stonking/release-20261123/ubuntu-26.10-server-cloudimg-amd64.img",
+          "url": "https://cloud-images.ubuntu.com/releases/stonking/release-20261203/ubuntu-26.10-server-cloudimg-amd64.img",
           "checksum_type": "sha256",
-          "checksum": "3b7000faea3963aa6a7686b1f1cd48fb6f09055f09b363f2d75fc3276c319f9b",
-          "size_bytes": 860441600,
-          "size": "820.6 MB",
+          "checksum": "6a412b880c4ba62ce0a4834eebaf62dcc922471f186198871694284799e18680",
+          "size_bytes": 860829184,
+          "size": "821.0 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/stonking/release-20261123/SHA256SUMS",
+          "checksum_url": "https://cloud-images.ubuntu.com/releases/stonking/release-20261203/SHA256SUMS",
           "checksum_regex": "ubuntu-26\\.10-server-cloudimg-amd64\\.img"
         },
         {
@@ -31,13 +31,13 @@
             "lts"
           ],
           "arch": "amd64",
-          "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261108/ubuntu-26.04-server-cloudimg-amd64.img",
+          "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261129/ubuntu-26.04-server-cloudimg-amd64.img",
           "checksum_type": "sha256",
-          "checksum": "7b90593f5532b49b7e3fe3d2743f0d1f0d822e5b07cebcd8e00c0df8069ecab9",
-          "size_bytes": 861563904,
-          "size": "821.7 MB",
+          "checksum": "28e6cfe70a195c262710462f8047639f7948b48adcb4a3f1417fe1a53850ab6d",
+          "size_bytes": 845607424,
+          "size": "806.4 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261108/SHA256SUMS",
+          "checksum_url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261129/SHA256SUMS",
           "checksum_regex": "ubuntu-26\\.04-server-cloudimg-amd64\\.img"
         },
         {
@@ -77,13 +77,13 @@
             "latest"
           ],
           "arch": "arm64",
-          "url": "https://cloud-images.ubuntu.com/releases/stonking/release-20261123/ubuntu-26.10-server-cloudimg-arm64.img",
+          "url": "https://cloud-images.ubuntu.com/releases/stonking/release-20261203/ubuntu-26.10-server-cloudimg-arm64.img",
           "checksum_type": "sha256",
-          "checksum": "9eb0bf52b1f9d640d9819211771bfa906147eab575db4e1b740bf6ed2fbf497d",
-          "size_bytes": 961379328,
-          "size": "916.8 MB",
+          "checksum": "542e71c57dabd6c9a2b87c92f6d65b39f01334218634bcdbeb43b6fa81b7d588",
+          "size_bytes": 961680384,
+          "size": "917.1 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/stonking/release-20261123/SHA256SUMS",
+          "checksum_url": "https://cloud-images.ubuntu.com/releases/stonking/release-20261203/SHA256SUMS",
           "checksum_regex": "ubuntu-26\\.10-server-cloudimg-arm64\\.img"
         },
         {
@@ -93,13 +93,13 @@
             "lts"
           ],
           "arch": "arm64",
-          "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261108/ubuntu-26.04-server-cloudimg-arm64.img",
+          "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261129/ubuntu-26.04-server-cloudimg-arm64.img",
           "checksum_type": "sha256",
-          "checksum": "cf3b8472b84e7de37cdc2d2e9a9bf82b3edf0ab97113a1422eff048f26688e2f",
-          "size_bytes": 943232000,
-          "size": "899.5 MB",
+          "checksum": "acb311a9343b123eab094ffd2bc21ba29dea96a39d40f24f0aff3feef1492a89",
+          "size_bytes": 928380928,
+          "size": "885.4 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261108/SHA256SUMS",
+          "checksum_url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261129/SHA256SUMS",
           "checksum_regex": "ubuntu-26\\.04-server-cloudimg-arm64\\.img"
         },
         {
@@ -141,19 +141,19 @@
       "homepage": "https://get.opensuse.org/tumbleweed/",
       "versions": [
         {
-          "version": "Snapshot20261201",
+          "version": "Snapshot20261206",
           "aliases": [
             "Latest"
           ],
           "arch": "amd64",
-          "url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261201.qcow2",
+          "url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261206.qcow2",
           "checksum_type": "sha256",
-          "checksum": "95e2bc8482c87f207c62bf5aa7a864224a44360aca3ad33972511f6e583fa3f9",
-          "size_bytes": 318204928,
+          "checksum": "5b3c02beaa93f1fdad85aeca155b568cfb4eef909c5224bf6ebe1e28cd9d28d0",
+          "size_bytes": 318218240,
           "size": "303.5 MB",
           "format": "qcow2",
-          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261201.qcow2.sha256",
-          "checksum_regex": "^95e2bc8482c87f207c62bf5aa7a864224a44360aca3ad33972511f6e583fa3f9$"
+          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261206.qcow2.sha256",
+          "checksum_regex": "^5b3c02beaa93f1fdad85aeca155b568cfb4eef909c5224bf6ebe1e28cd9d28d0$"
         }
       ]
     },
@@ -261,43 +261,55 @@
       "homepage": "https://alpinelinux.org/",
       "versions": [
         {
-          "version": "3.24",
+          "version": "3.25",
           "aliases": [
             "latest"
           ],
           "arch": "amd64",
-          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/generic_alpine-3.24.1-x86_64-bios-cloudinit-r0.qcow2",
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/cloud/alpine-3.25.0-x86_64-cloudinit-r0.qcow2",
           "checksum_type": "sha512",
-          "checksum": "8d756f6fc7653daa4fb4e2e213d8a66007bcb1e5a846e28891af62c47b90685c694486c2746099ad99e9e8f5278db76b69d11dfe1e9361aa4c8406df16929a9c",
-          "size_bytes": 183697408,
-          "size": "175.2 MB",
+          "checksum": "af5290eea096885627ee65ec2642cdcf5fcd7737dfc0cb6c2bf5a7a4089639ba9d49a6f07fe535f87715f5efa687403474017d75e219bb505bc0b838697d22b2",
+          "size_bytes": 160235520,
+          "size": "152.8 MB",
           "format": "qcow2",
-          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/generic_alpine-3.24.1-x86_64-bios-cloudinit-r0.qcow2.sha512",
-          "checksum_regex": "^8d756f6fc7653daa4fb4e2e213d8a66007bcb1e5a846e28891af62c47b90685c694486c2746099ad99e9e8f5278db76b69d11dfe1e9361aa4c8406df16929a9c$"
+          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/cloud/alpine-3.25.0-x86_64-cloudinit-r0.qcow2.sha512",
+          "checksum_regex": "^af5290eea096885627ee65ec2642cdcf5fcd7737dfc0cb6c2bf5a7a4089639ba9d49a6f07fe535f87715f5efa687403474017d75e219bb505bc0b838697d22b2$"
+        },
+        {
+          "version": "3.24",
+          "arch": "amd64",
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow2",
+          "checksum_type": "sha512",
+          "checksum": "deaf133ef03ea58fc38abcfe11ec8847d97a7e4b30b9ec5d9df62b945eead7a59638464bd4a421caca6498fe8e4ee5d0c8e21d828c34ec529aecc88ab6f01364",
+          "size_bytes": 158007296,
+          "size": "150.7 MB",
+          "format": "qcow2",
+          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow2.sha512",
+          "checksum_regex": "^deaf133ef03ea58fc38abcfe11ec8847d97a7e4b30b9ec5d9df62b945eead7a59638464bd4a421caca6498fe8e4ee5d0c8e21d828c34ec529aecc88ab6f01364$"
         },
         {
           "version": "3.23",
           "arch": "amd64",
-          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/cloud/generic_alpine-3.23.5-x86_64-bios-cloudinit-r0.qcow2",
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/cloud/alpine-3.23.8-x86_64-bios-cloudinit-r0.qcow2",
           "checksum_type": "sha512",
-          "checksum": "a4c1c301b2972e805df318a0b1f5effb3db7106932ecedc0222456aefe18453b5126ebee3f550db5ef9000c644f79a4394c6d3a8906d0ceb05350593e9c4a1c7",
-          "size_bytes": 192413696,
-          "size": "183.5 MB",
+          "checksum": "a25fda500f1dbce25a0283b5fe155cbc7da8718996664d5975b2747d9fb8e03bad332d973b04662aa59dc957c7c2098dbefea7cd5dd631fefcca82362b97d387",
+          "size_bytes": 165150720,
+          "size": "157.5 MB",
           "format": "qcow2",
-          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/cloud/generic_alpine-3.23.5-x86_64-bios-cloudinit-r0.qcow2.sha512",
-          "checksum_regex": "^a4c1c301b2972e805df318a0b1f5effb3db7106932ecedc0222456aefe18453b5126ebee3f550db5ef9000c644f79a4394c6d3a8906d0ceb05350593e9c4a1c7$"
+          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/cloud/alpine-3.23.8-x86_64-bios-cloudinit-r0.qcow2.sha512",
+          "checksum_regex": "^a25fda500f1dbce25a0283b5fe155cbc7da8718996664d5975b2747d9fb8e03bad332d973b04662aa59dc957c7c2098dbefea7cd5dd631fefcca82362b97d387$"
         },
         {
           "version": "3.22",
           "arch": "amd64",
-          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/cloud/generic_alpine-3.22.5-x86_64-bios-cloudinit-r0.qcow2",
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/cloud/alpine-3.22.8-x86_64-bios-cloudinit-r0.qcow2",
           "checksum_type": "sha512",
-          "checksum": "463f44e95fca714a84d37f9725337f99f54fe4b210488848489584910d8a33afcc8d67ff89737467e099781a09c0d798309fd661ef8e7173cd31a01b47d81705",
-          "size_bytes": 180486144,
-          "size": "172.1 MB",
+          "checksum": "36b89ac687c9c8bc4712e874f7bc92d6d880144be03093dbb7d2fdc63678afd32733992776aedeeb32c4b93810267a12d58e45ecd5b6be8267c83afa72c98810",
+          "size_bytes": 161677312,
+          "size": "154.2 MB",
           "format": "qcow2",
-          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/cloud/generic_alpine-3.22.5-x86_64-bios-cloudinit-r0.qcow2.sha512",
-          "checksum_regex": "^463f44e95fca714a84d37f9725337f99f54fe4b210488848489584910d8a33afcc8d67ff89737467e099781a09c0d798309fd661ef8e7173cd31a01b47d81705$"
+          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/cloud/alpine-3.22.8-x86_64-bios-cloudinit-r0.qcow2.sha512",
+          "checksum_regex": "^36b89ac687c9c8bc4712e874f7bc92d6d880144be03093dbb7d2fdc63678afd32733992776aedeeb32c4b93810267a12d58e45ecd5b6be8267c83afa72c98810$"
         }
       ]
     },
