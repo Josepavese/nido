@@ -107,10 +107,10 @@ jobs:
           
           # Generate changelog with categorization
           if [ -z "$PREV_TAG" ]; then
-            COMMITS=$(git log --pretty=format:"%s|||%h" "$REV")
+            COMMITS=$(git log --pretty=format:"%s%x09%h" "$REV")
             CHANGELOG_URL="https://github.com/Josepavese/nido/commits/$TAG"
           else
-            COMMITS=$(git log --pretty=format:"%s|||%h" "$PREV_TAG..$REV")
+            COMMITS=$(git log --pretty=format:"%s%x09%h" "$PREV_TAG..$REV")
             CHANGELOG_URL="https://github.com/Josepavese/nido/compare/$PREV_TAG...$TAG"
           fi
           
@@ -122,7 +122,7 @@ jobs:
           TESTS=""
           CI=""
           
-          while IFS='|||' read -r msg hash; do
+          while IFS=$'\t' read -r msg hash; do
             if [[ $msg =~ ^feat ]]; then
               FEATURES="${FEATURES}\n* ${msg#feat: } (\`${hash}\`)"
             elif [[ $msg =~ ^fix ]]; then
