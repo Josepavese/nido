@@ -326,10 +326,14 @@ func (f *UpstreamFetcher) fetchAlpine(src Source, strat Strategy) ([]image.Versi
 			return nil, fmt.Errorf("%s:%s: %w", src.Name, ver, err)
 		}
 
-		// 2. Find latest image
-		// Pattern: nocloud_alpine-3.21.0-x86_64-bios-cloudinit-r0.qcow2
-		// Regex: href="(nocloud_alpine-<ver>(\.\d+)*-x86_64-bios-cloudinit-r\d+\.qcow2)"
-		regexStr := fmt.Sprintf(`href="((?:nocloud|generic)_alpine-%s\.\d+-x86_64-bios-cloudinit-r\d+\.qcow2)"`, regexp.QuoteMeta(ver))
+		// 2. Find latest image.
+		// Legacy naming: nocloud_alpine-3.21.0-x86_64-bios-cloudinit-r0.qcow2,
+		// then generic_alpine-3.24.1-x86_64-bios-cloudinit-r0.qcow2. Since 3.24
+		// the limine-built cloud-init images drop both the source prefix and the
+		// bios segment: alpine-3.25.0-x86_64-cloudinit-r0.qcow2. All forms boot
+		// on legacy BIOS, so keep matching them; the -metal and -tiny variants
+		// are not VM cloud-init images.
+		regexStr := fmt.Sprintf(`href="((?:(?:nocloud|generic)_)?alpine-%s\.\d+-x86_64-(?:bios-)?cloudinit-r\d+\.qcow2)"`, regexp.QuoteMeta(ver))
 		re := regexp.MustCompile(regexStr)
 
 		matches := re.FindAllStringSubmatch(content, -1)
