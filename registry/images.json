@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-08T09:55:19.522446752Z",
+  "updated_at": "2026-12-08T10:27:59.033987797Z",
   "images": [
     {
       "name": "ubuntu",
@@ -56,21 +56,6 @@
           "checksum_regex": "ubuntu-24\\.04-server-cloudimg-amd64\\.img"
         },
         {
-          "version": "22.04",
-          "aliases": [
-            "jammy"
-          ],
-          "arch": "amd64",
-          "url": "https://cloud-images.ubuntu.com/releases/22.04/release-20261109/ubuntu-22.04-server-cloudimg-amd64.img",
-          "checksum_type": "sha256",
-          "checksum": "77d19e53656f87c95f1f6c6be59c789083b3f77fa08f9d88011ee04085c61f87",
-          "size_bytes": 717777408,
-          "size": "684.5 MB",
-          "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/22.04/release-20261109/SHA256SUMS",
-          "checksum_regex": "ubuntu-22\\.04-server-cloudimg-amd64\\.img"
-        },
-        {
           "version": "26.10",
           "aliases": [
             "stonking",
@@ -116,21 +101,6 @@
           "format": "qcow2",
           "checksum_url": "https://cloud-images.ubuntu.com/releases/24.04/release-20261017/SHA256SUMS",
           "checksum_regex": "ubuntu-24\\.04-server-cloudimg-arm64\\.img"
-        },
-        {
-          "version": "22.04",
-          "aliases": [
-            "jammy"
-          ],
-          "arch": "arm64",
-          "url": "https://cloud-images.ubuntu.com/releases/22.04/release-20261109/ubuntu-22.04-server-cloudimg-arm64.img",
-          "checksum_type": "sha256",
-          "checksum": "e429865ad84a083a84fdbd51bf6fd6e4174bbb1610ba0d72ca01014c656d45bc",
-          "size_bytes": 689801728,
-          "size": "657.8 MB",
-          "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/22.04/release-20261109/SHA256SUMS",
-          "checksum_regex": "ubuntu-22\\.04-server-cloudimg-arm64\\.img"
         }
       ]
     },
@@ -204,22 +174,6 @@
           "checksum_regex": "debian-13-genericcloud-amd64-20261130-2678\\.qcow2"
         },
         {
-          "version": "12",
-          "aliases": [
-            "bookworm",
-            "oldstable"
-          ],
-          "arch": "amd64",
-          "url": "https://cloud.debian.org/images/cloud/bookworm/20261130-2678/debian-12-genericcloud-amd64-20261130-2678.qcow2",
-          "checksum_type": "sha512",
-          "checksum": "2fc43c1c977c4e1d81aef0789b410e3d2b663aec32bc6b9340e102669b822311608aa93aa5fb9d98b585902134fb850a09e5aeaadfaf43be271d462b938c9397",
-          "size_bytes": 347668480,
-          "size": "331.6 MB",
-          "format": "qcow2",
-          "checksum_url": "https://cloud.debian.org/images/cloud/bookworm/20261130-2678/SHA512SUMS",
-          "checksum_regex": "debian-12-genericcloud-amd64-20261130-2678\\.qcow2"
-        },
-        {
           "version": "13",
           "aliases": [
             "trixie",
@@ -235,22 +189,6 @@
           "format": "qcow2",
           "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20261130-2678/SHA512SUMS",
           "checksum_regex": "debian-13-genericcloud-arm64-20261130-2678\\.qcow2"
-        },
-        {
-          "version": "12",
-          "aliases": [
-            "bookworm",
-            "oldstable"
-          ],
-          "arch": "arm64",
-          "url": "https://cloud.debian.org/images/cloud/bookworm/20261130-2678/debian-12-genericcloud-arm64-20261130-2678.qcow2",
-          "checksum_type": "sha512",
-          "checksum": "6cc556b7227ef0b5f4025aef39789030d252ea919ff33e9187d6e3bb085f051a3c8fcef929bf80b8f8f8fdfe885d7c998d95326ab033e08d33e3213107c7be47",
-          "size_bytes": 341508096,
-          "size": "325.7 MB",
-          "format": "qcow2",
-          "checksum_url": "https://cloud.debian.org/images/cloud/bookworm/20261130-2678/SHA512SUMS",
-          "checksum_regex": "debian-12-genericcloud-arm64-20261130-2678\\.qcow2"
         }
       ]
     },
@@ -286,30 +224,6 @@
           "format": "qcow2",
           "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow2.sha512",
           "checksum_regex": "^deaf133ef03ea58fc38abcfe11ec8847d97a7e4b30b9ec5d9df62b945eead7a59638464bd4a421caca6498fe8e4ee5d0c8e21d828c34ec529aecc88ab6f01364$"
-        },
-        {
-          "version": "3.23",
-          "arch": "amd64",
-          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/cloud/alpine-3.23.8-x86_64-bios-cloudinit-r0.qcow2",
-          "checksum_type": "sha512",
-          "checksum": "a25fda500f1dbce25a0283b5fe155cbc7da8718996664d5975b2747d9fb8e03bad332d973b04662aa59dc957c7c2098dbefea7cd5dd631fefcca82362b97d387",
-          "size_bytes": 165150720,
-          "size": "157.5 MB",
-          "format": "qcow2",
-          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/cloud/alpine-3.23.8-x86_64-bios-cloudinit-r0.qcow2.sha512",
-          "checksum_regex": "^a25fda500f1dbce25a0283b5fe155cbc7da8718996664d5975b2747d9fb8e03bad332d973b04662aa59dc957c7c2098dbefea7cd5dd631fefcca82362b97d387$"
-        },
-        {
-          "version": "3.22",
-          "arch": "amd64",
-          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/cloud/alpine-3.22.8-x86_64-bios-cloudinit-r0.qcow2",
-          "checksum_type": "sha512",
-          "checksum": "36b89ac687c9c8bc4712e874f7bc92d6d880144be03093dbb7d2fdc63678afd32733992776aedeeb32c4b93810267a12d58e45ecd5b6be8267c83afa72c98810",
-          "size_bytes": 161677312,
-          "size": "154.2 MB",
-          "format": "qcow2",
-          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/cloud/alpine-3.22.8-x86_64-bios-cloudinit-r0.qcow2.sha512",
-          "checksum_regex": "^36b89ac687c9c8bc4712e874f7bc92d6d880144be03093dbb7d2fdc63678afd32733992776aedeeb32c4b93810267a12d58e45ecd5b6be8267c83afa72c98810$"
         }
       ]
     },

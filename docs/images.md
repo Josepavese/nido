@@ -45,6 +45,11 @@ from official indexes. openSUSE follows the newest Tumbleweed snapshot.
 [`registry/sources.yaml`](../registry/sources.yaml) owns endpoints and selection
 policies. Versions and codenames come from upstream metadata.
 
+The catalog keeps current release lines only: the newest three Ubuntu releases,
+Debian stable, and the newest two Alpine branches. The `max_versions` policy in
+`registry/sources.yaml` retires older entries from the downloadable catalog
+without touching cached images, VM disks or guest data.
+
 Newer image builds of the same OS release also trigger validation. Ubuntu and
 Debian URLs and checksums refer to the same immutable build. Required-source
 failures or invalid integrity metadata stop publication and leave the prior

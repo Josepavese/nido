@@ -58,6 +58,14 @@ func (f *UpstreamFetcher) fetchArchitecture(src Source, strat Strategy) ([]image
 	if err != nil {
 		return nil, err
 	}
+	if strat.MaxVersions < 0 {
+		return nil, fmt.Errorf("%s: max_versions must be non-negative", src.Name)
+	}
+	if strat.MaxVersions > 0 && len(releases) > strat.MaxVersions {
+		// Newest first so trimming keeps current release lines and retires older ones.
+		sort.SliceStable(releases, func(i, j int) bool { return numericLess(releases[j].version, releases[i].version) })
+		releases = releases[:strat.MaxVersions]
+	}
 	strat.Versions = nil
 	for _, rel := range releases {
 		strat.Versions = append(strat.Versions, rel.version)

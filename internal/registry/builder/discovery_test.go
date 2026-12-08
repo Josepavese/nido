@@ -290,3 +290,55 @@ func TestAlpineLimineCloudImageNaming(t *testing.T) {
 		}
 	}
 }
+
+func TestMaxVersionsRetiresOlderReleases(t *testing.T) {
+	longHash := strings.Repeat("e", 128)
+	routes := map[string]string{
+		"/releases.json": `{"release_branches":[
+			{"rel_branch":"v3.25","branch_date":"2026-12-03","eol_date":"2028-11-01"},
+			{"rel_branch":"v3.24","branch_date":"2026-06-09","eol_date":"2028-06-01"},
+			{"rel_branch":"v3.23","branch_date":"2025-12-03","eol_date":"2027-11-01"},
+			{"rel_branch":"v3.22","branch_date":"2025-05-30","eol_date":"2027-05-01"}]}`,
+		"/alpine/v3.25/releases/cloud/":                                               `<a href="alpine-3.25.0-x86_64-cloudinit-r0.qcow2">new</a>`,
+		"/alpine/v3.25/releases/cloud/alpine-3.25.0-x86_64-cloudinit-r0.qcow2.sha512": longHash,
+		"/alpine/v3.24/releases/cloud/":                                               `<a href="alpine-3.24.4-x86_64-cloudinit-r0.qcow2">prev</a>`,
+		"/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow2.sha512": longHash,
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodHead {
+			w.Header().Set("Content-Length", "12345")
+			return
+		}
+		body, ok := routes[r.URL.Path]
+		if !ok {
+			// A retirement bug would fetch v3.23/v3.22 and land here.
+			http.NotFound(w, r)
+			return
+		}
+		fmt.Fprint(w, body)
+	}))
+	defer server.Close()
+	fetcher := NewFetcher(server.Client())
+	fetcher.now = func() time.Time { return time.Date(2026, 12, 8, 0, 0, 0, 0, time.UTC) }
+	strategy := Strategy{
+		Architectures: []string{"amd64"},
+		Type:          "alpine-cdn",
+		BaseURL:       server.URL + "/alpine",
+		MaxVersions:   2,
+		Discovery:     &Discovery{URL: server.URL + "/releases.json"},
+	}
+	versions, err := fetcher.Fetch(Source{Name: "alpine"}, strategy)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(versions) != 2 || versions[0].Version != "3.25" || versions[1].Version != "3.24" {
+		t.Fatalf("versions = %#v", versions)
+	}
+	if !reflect.DeepEqual(versions[0].Aliases, []string{"latest"}) {
+		t.Fatalf("latest alias moved: %v", versions[0].Aliases)
+	}
+	strategy.MaxVersions = -1
+	if _, err := fetcher.Fetch(Source{Name: "alpine"}, strategy); err == nil || !strings.Contains(err.Error(), "max_versions") {
+		t.Fatalf("negative max_versions error = %v", err)
+	}
+}

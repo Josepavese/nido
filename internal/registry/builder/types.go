@@ -29,6 +29,11 @@ type Strategy struct {
 
 	Discovery *Discovery `yaml:"discovery,omitempty"`
 
+	// MaxVersions keeps only the newest discovered releases in the catalog.
+	// Zero keeps every discovered release; the daily job uses this to retire
+	// older OS lines without maintaining a manual allowlist.
+	MaxVersions int `yaml:"max_versions,omitempty"`
+
 	// Generic strategy fields
 	TemplateURL  string `yaml:"template_url,omitempty"`  // "{base_url}/{version}/file.img"
 	ChecksumURL  string `yaml:"checksum_url,omitempty"`  // URL to SUMS file
