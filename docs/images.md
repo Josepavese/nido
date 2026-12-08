@@ -46,9 +46,9 @@ from official indexes. openSUSE follows the newest Tumbleweed snapshot.
 policies. Versions and codenames come from upstream metadata.
 
 The catalog keeps current release lines only: the newest three Ubuntu releases,
-Debian stable, and the newest two Alpine branches. The `max_versions` policy in
-`registry/sources.yaml` retires older entries from the downloadable catalog
-without touching cached images, VM disks or guest data.
+Debian stable and oldstable, and the newest two Alpine branches. The
+`max_versions` policy in `registry/sources.yaml` retires older entries from the
+downloadable catalog without touching cached images, VM disks or guest data.
 
 Newer image builds of the same OS release also trigger validation. Ubuntu and
 Debian URLs and checksums refer to the same immutable build. Required-source

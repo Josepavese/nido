@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-08T10:27:59.033987797Z",
+  "updated_at": "2026-12-08T10:54:27.441845412Z",
   "images": [
     {
       "name": "ubuntu",
@@ -174,6 +174,22 @@
           "checksum_regex": "debian-13-genericcloud-amd64-20261130-2678\\.qcow2"
         },
         {
+          "version": "12",
+          "aliases": [
+            "bookworm",
+            "oldstable"
+          ],
+          "arch": "amd64",
+          "url": "https://cloud.debian.org/images/cloud/bookworm/20261130-2678/debian-12-genericcloud-amd64-20261130-2678.qcow2",
+          "checksum_type": "sha512",
+          "checksum": "2fc43c1c977c4e1d81aef0789b410e3d2b663aec32bc6b9340e102669b822311608aa93aa5fb9d98b585902134fb850a09e5aeaadfaf43be271d462b938c9397",
+          "size_bytes": 347668480,
+          "size": "331.6 MB",
+          "format": "qcow2",
+          "checksum_url": "https://cloud.debian.org/images/cloud/bookworm/20261130-2678/SHA512SUMS",
+          "checksum_regex": "debian-12-genericcloud-amd64-20261130-2678\\.qcow2"
+        },
+        {
           "version": "13",
           "aliases": [
             "trixie",
@@ -189,6 +205,22 @@
           "format": "qcow2",
           "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20261130-2678/SHA512SUMS",
           "checksum_regex": "debian-13-genericcloud-arm64-20261130-2678\\.qcow2"
+        },
+        {
+          "version": "12",
+          "aliases": [
+            "bookworm",
+            "oldstable"
+          ],
+          "arch": "arm64",
+          "url": "https://cloud.debian.org/images/cloud/bookworm/20261130-2678/debian-12-genericcloud-arm64-20261130-2678.qcow2",
+          "checksum_type": "sha512",
+          "checksum": "6cc556b7227ef0b5f4025aef39789030d252ea919ff33e9187d6e3bb085f051a3c8fcef929bf80b8f8f8fdfe885d7c998d95326ab033e08d33e3213107c7be47",
+          "size_bytes": 341508096,
+          "size": "325.7 MB",
+          "format": "qcow2",
+          "checksum_url": "https://cloud.debian.org/images/cloud/bookworm/20261130-2678/SHA512SUMS",
+          "checksum_regex": "debian-12-genericcloud-arm64-20261130-2678\\.qcow2"
         }
       ]
     },
