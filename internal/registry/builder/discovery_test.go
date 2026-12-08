@@ -228,3 +228,65 @@ func TestBuildIntegrityChangesAndStableTimestamp(t *testing.T) {
 		t.Fatalf("optional source data lost: %v %v", next, err)
 	}
 }
+
+func TestAlpineLimineCloudImageNaming(t *testing.T) {
+	longHash := strings.Repeat("d", 128)
+	routes := map[string]string{
+		"/releases.json": `{"release_branches":[
+			{"rel_branch":"v3.25","branch_date":"2026-12-03","eol_date":"2028-11-01"},
+			{"rel_branch":"v3.24","branch_date":"2026-06-01","eol_date":"2028-05-01"}]}`,
+		"/alpine/v3.25/releases/cloud/": `<a href="alpine-3.25.0-x86_64-cloudinit-metal-r0.qcow2">metal</a>` +
+			`<a href="alpine-3.25.0-x86_64-cloudinit-r0.qcow2">vm</a>` +
+			`<a href="alpine-3.25.0-x86_64-tiny-r0.qcow2">tiny</a>` +
+			`<a href="alpine-3.25.0-aarch64-cloudinit-r0.qcow2">arm</a>` +
+			`<a href="aws_alpine-3.25.0-x86_64-bios-cloudinit-r0.qcow2">aws</a>`,
+		"/alpine/v3.25/releases/cloud/alpine-3.25.0-x86_64-cloudinit-r0.qcow2.sha512": longHash,
+		"/alpine/v3.24/releases/cloud/": `<a href="generic_alpine-3.24.1-x86_64-bios-cloudinit-r0.qcow2">legacy</a>` +
+			`<a href="alpine-3.24.2-x86_64-cloudinit-r0.qcow2">limine</a>`,
+		"/alpine/v3.24/releases/cloud/alpine-3.24.2-x86_64-cloudinit-r0.qcow2.sha512": longHash,
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodHead {
+			w.Header().Set("Content-Length", "12345")
+			return
+		}
+		body, ok := routes[r.URL.Path]
+		if !ok {
+			http.NotFound(w, r)
+			return
+		}
+		fmt.Fprint(w, body)
+	}))
+	defer server.Close()
+	fetcher := NewFetcher(server.Client())
+	fetcher.now = func() time.Time { return time.Date(2026, 12, 8, 0, 0, 0, 0, time.UTC) }
+	versions, err := fetcher.Fetch(Source{Name: "alpine"}, Strategy{
+		Architectures: []string{"amd64"},
+		Type:          "alpine-cdn",
+		BaseURL:       server.URL + "/alpine",
+		Discovery:     &Discovery{URL: server.URL + "/releases.json"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(versions) != 2 || versions[0].Version != "3.25" || versions[1].Version != "3.24" {
+		t.Fatalf("versions = %#v", versions)
+	}
+	if !reflect.DeepEqual(versions[0].Aliases, []string{"latest"}) {
+		t.Fatalf("aliases = %v", versions[0].Aliases)
+	}
+	if !strings.HasSuffix(versions[0].URL, "/alpine-3.25.0-x86_64-cloudinit-r0.qcow2") {
+		t.Fatalf("3.25 URL = %s", versions[0].URL)
+	}
+	if strings.Contains(versions[0].URL, "metal") || strings.Contains(versions[0].URL, "tiny") {
+		t.Fatalf("picked non-VM image: %s", versions[0].URL)
+	}
+	if !strings.HasSuffix(versions[1].URL, "/alpine-3.24.2-x86_64-cloudinit-r0.qcow2") {
+		t.Fatalf("3.24 URL = %s", versions[1].URL)
+	}
+	for _, version := range versions {
+		if err := validateVersion(version); err != nil {
+			t.Fatal(err)
+		}
+	}
+}

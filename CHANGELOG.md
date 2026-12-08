@@ -22,6 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   virtio disks do not advertise discard, so non-zero deleted data remains
   allocated and the limitation is documented.
 
+### Fixed
+
+- Track Alpine's limine-built cloud-init image naming
+  (`alpine-3.25.0-x86_64-cloudinit-r0.qcow2`) together with the legacy
+  `nocloud_`/`generic_` BIOS names, so the scheduled registry update can
+  publish Alpine 3.25 instead of failing every daily run.
+
 ## [4.11.2] - 2026-11-27
 
 ### Fixed
