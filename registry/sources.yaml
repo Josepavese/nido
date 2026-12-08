@@ -7,6 +7,7 @@ sources:
       - type: "ubuntu-cloud"
         architectures: [amd64, arm64]
         base_url: "https://cloud-images.ubuntu.com/releases"
+        max_versions: 3
         discovery:
           url: "https://cloud-images.ubuntu.com/releases/streams/v1/com.ubuntu.cloud:released:download.json"
 
@@ -46,6 +47,7 @@ sources:
       - type: "debian-cloud"
         architectures: [amd64, arm64]
         base_url: "https://cloud.debian.org/images/cloud"
+        max_versions: 1
         discovery:
           url: "https://deb.debian.org/debian/dists"
           channels: ["stable", "oldstable"]
@@ -58,6 +60,7 @@ sources:
       - type: "alpine-cdn"
         architectures: [amd64]
         base_url: "https://dl-cdn.alpinelinux.org/alpine"
+        max_versions: 2
         discovery:
           url: "https://alpinelinux.org/releases.json"
 
