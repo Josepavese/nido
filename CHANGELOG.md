@@ -26,10 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Keep the downloadable image catalog to current release lines through the
   `max_versions` policy in `registry/sources.yaml`: the newest three Ubuntu
-  releases (26.10, 26.04 LTS, 24.04 LTS), Debian stable (13) and the newest two
-  Alpine branches (3.25, 3.24). Older entries (Ubuntu 22.04, Debian 12, Alpine
-  3.23/3.22) are retired from discovery. Cached images, VM disks and guest data
-  are untouched.
+  releases (26.10, 26.04 LTS, 24.04 LTS), Debian stable and oldstable (13, 12)
+  and the newest two Alpine branches (3.25, 3.24). Older entries (Ubuntu 22.04,
+  Alpine 3.23/3.22) are retired from discovery. Cached images, VM disks and
+  guest data are untouched.
 
 ### Fixed
 

@@ -47,7 +47,7 @@ sources:
       - type: "debian-cloud"
         architectures: [amd64, arm64]
         base_url: "https://cloud.debian.org/images/cloud"
-        max_versions: 1
+        max_versions: 2
         discovery:
           url: "https://deb.debian.org/debian/dists"
           channels: ["stable", "oldstable"]
