@@ -22,7 +22,7 @@ Start with the [README quickstart](../README.md#press-start), then choose a guid
 - [Contributing](../CONTRIBUTING.md) and [testing](../TESTING.md)
 - [Runtime architecture](ARCHITECTURE.md), [CLI command manifest](CLI_ARCHITECTURE.md) and [I/O boundaries](IO_BOUNDARIES.md)
 - [Maintainer tools](MAINTAINERS.md) and [distribution channels](DISTRIBUTION.md)
-- [Roadmap](ROADMAP.md) and [changelog](../CHANGELOG.md)
+- [Roadmap](ROADMAP.md), [privacy policy](PRIVACY.md) and [changelog](../CHANGELOG.md)
 - [CLI/MCP audit, 2026-10-19](audits/2026-10-19-cli-mcp.md) - historical findings and evidence
 
 ## Keep the guides current

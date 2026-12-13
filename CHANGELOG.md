@@ -5,6 +5,15 @@ All notable changes to Nido will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Publish the product [privacy policy](docs/PRIVACY.md): what Nido stores
+  locally, which network requests it makes and to whom, how SSH keys and guest
+  credentials are handled, retention/deletion, the absence of telemetry, and
+  third-party providers. Linked from the README and documentation index.
+
 ## [4.12.0] - 2026-12-08 "Spacious Nest"
 
 ### Added

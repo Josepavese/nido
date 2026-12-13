@@ -286,4 +286,4 @@ that flag and the terminal dashboard are separate features.
 | Understand runtime and hardware boundaries | [Architecture](docs/ARCHITECTURE.md) |
 | Contribute or validate a change | [Contributing](CONTRIBUTING.md) · [Testing](TESTING.md) |
 
-[Documentation index](docs/README.md) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/Josepavese/nido/issues) · [MIT license](LICENSE)
+[Documentation index](docs/README.md) · [Changelog](CHANGELOG.md) · [Privacy](docs/PRIVACY.md) · [Issues](https://github.com/Josepavese/nido/issues) · [MIT license](LICENSE)
