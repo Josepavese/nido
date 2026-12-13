@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-12T23:37:18.415680059Z",
+  "updated_at": "2026-12-13T23:25:21.464783017Z",
   "images": [
     {
       "name": "ubuntu",
@@ -116,7 +116,7 @@
             "Latest"
           ],
           "arch": "amd64",
-          "url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261210.qcow2",
+          "url": "https://opensuse.mirror.net.za/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261210.qcow2",
           "checksum_type": "sha256",
           "checksum": "0aff151c088042d82185e1873dd4cc9802a71fe71f133d102f9b24c2817cbe96",
           "size_bytes": 317807104,
