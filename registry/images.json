@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-13T23:25:21.464783017Z",
+  "updated_at": "2026-12-15T04:22:17.329174929Z",
   "images": [
     {
       "name": "ubuntu",
@@ -31,13 +31,13 @@
             "lts"
           ],
           "arch": "amd64",
-          "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261129/ubuntu-26.04-server-cloudimg-amd64.img",
+          "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261212/ubuntu-26.04-server-cloudimg-amd64.img",
           "checksum_type": "sha256",
-          "checksum": "28e6cfe70a195c262710462f8047639f7948b48adcb4a3f1417fe1a53850ab6d",
-          "size_bytes": 845607424,
-          "size": "806.4 MB",
+          "checksum": "3deac6366b7ab3a2f0c60e96292362ec707ea245c8a5d3cbdff02f5afaa6f1c0",
+          "size_bytes": 846237696,
+          "size": "807.0 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261129/SHA256SUMS",
+          "checksum_url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261212/SHA256SUMS",
           "checksum_regex": "ubuntu-26\\.04-server-cloudimg-amd64\\.img"
         },
         {
@@ -46,13 +46,13 @@
             "noble"
           ],
           "arch": "amd64",
-          "url": "https://cloud-images.ubuntu.com/releases/24.04/release-20261017/ubuntu-24.04-server-cloudimg-amd64.img",
+          "url": "https://cloud-images.ubuntu.com/releases/24.04/release-20261213/ubuntu-24.04-server-cloudimg-amd64.img",
           "checksum_type": "sha256",
-          "checksum": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
-          "size_bytes": 621284352,
-          "size": "592.5 MB",
+          "checksum": "ce8aacfc51dca2628edf87901336f21d0443bb9961d8523e727f33d76c2c77e2",
+          "size_bytes": 607870464,
+          "size": "579.7 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/24.04/release-20261017/SHA256SUMS",
+          "checksum_url": "https://cloud-images.ubuntu.com/releases/24.04/release-20261213/SHA256SUMS",
           "checksum_regex": "ubuntu-24\\.04-server-cloudimg-amd64\\.img"
         },
         {
@@ -78,13 +78,13 @@
             "lts"
           ],
           "arch": "arm64",
-          "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261129/ubuntu-26.04-server-cloudimg-arm64.img",
+          "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261212/ubuntu-26.04-server-cloudimg-arm64.img",
           "checksum_type": "sha256",
-          "checksum": "acb311a9343b123eab094ffd2bc21ba29dea96a39d40f24f0aff3feef1492a89",
-          "size_bytes": 928380928,
-          "size": "885.4 MB",
+          "checksum": "7fd0f52ad740e2ab1b174b3019eded655ed9334a5815098eb0e8c0056b9ee950",
+          "size_bytes": 929249792,
+          "size": "886.2 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261129/SHA256SUMS",
+          "checksum_url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261212/SHA256SUMS",
           "checksum_regex": "ubuntu-26\\.04-server-cloudimg-arm64\\.img"
         },
         {
@@ -93,13 +93,13 @@
             "noble"
           ],
           "arch": "arm64",
-          "url": "https://cloud-images.ubuntu.com/releases/24.04/release-20261017/ubuntu-24.04-server-cloudimg-arm64.img",
+          "url": "https://cloud-images.ubuntu.com/releases/24.04/release-20261213/ubuntu-24.04-server-cloudimg-arm64.img",
           "checksum_type": "sha256",
-          "checksum": "50e24e1fb79e89116e939d90aa7738f7af48c442fa1bc2510131e0b39c50348e",
-          "size_bytes": 616522752,
-          "size": "588.0 MB",
+          "checksum": "ea34206e23c020547e9545654f3ac9369bfd6e02b5d29e0686b143a14cbe73a7",
+          "size_bytes": 604539392,
+          "size": "576.5 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud-images.ubuntu.com/releases/24.04/release-20261017/SHA256SUMS",
+          "checksum_url": "https://cloud-images.ubuntu.com/releases/24.04/release-20261213/SHA256SUMS",
           "checksum_regex": "ubuntu-24\\.04-server-cloudimg-arm64\\.img"
         }
       ]
@@ -111,19 +111,19 @@
       "homepage": "https://get.opensuse.org/tumbleweed/",
       "versions": [
         {
-          "version": "Snapshot20261210",
+          "version": "Snapshot20261212",
           "aliases": [
             "Latest"
           ],
           "arch": "amd64",
-          "url": "https://opensuse.mirror.net.za/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261210.qcow2",
+          "url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261212.qcow2",
           "checksum_type": "sha256",
-          "checksum": "0aff151c088042d82185e1873dd4cc9802a71fe71f133d102f9b24c2817cbe96",
-          "size_bytes": 317807104,
+          "checksum": "c719856f28eba0463f85a8a2f5c3b79b8119ce4761a19b8b70b2731e185e3ee5",
+          "size_bytes": 317784064,
           "size": "303.1 MB",
           "format": "qcow2",
-          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261210.qcow2.sha256",
-          "checksum_regex": "^0aff151c088042d82185e1873dd4cc9802a71fe71f133d102f9b24c2817cbe96$"
+          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261212.qcow2.sha256",
+          "checksum_regex": "^c719856f28eba0463f85a8a2f5c3b79b8119ce4761a19b8b70b2731e185e3ee5$"
         }
       ]
     },
