@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-16T03:24:21.039377126Z",
+  "updated_at": "2026-12-17T14:49:13.736896415Z",
   "images": [
     {
       "name": "ubuntu",
@@ -111,19 +111,19 @@
       "homepage": "https://get.opensuse.org/tumbleweed/",
       "versions": [
         {
-          "version": "Snapshot20261214",
+          "version": "Snapshot20261215",
           "aliases": [
             "Latest"
           ],
           "arch": "amd64",
-          "url": "https://opensuse.mirror.net.za/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261214.qcow2",
+          "url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261215.qcow2",
           "checksum_type": "sha256",
-          "checksum": "ab5efa098a71fbdcf5741121ac89ee93b1130ec2d615e17a1cc86b6dfc3547fa",
-          "size_bytes": 317799936,
-          "size": "303.1 MB",
+          "checksum": "2a16379c1e9de0cd8eefedd6e63bcc454a3e8b7c64d10b1c105369e68ae386c9",
+          "size_bytes": 317915648,
+          "size": "303.2 MB",
           "format": "qcow2",
-          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261214.qcow2.sha256",
-          "checksum_regex": "^ab5efa098a71fbdcf5741121ac89ee93b1130ec2d615e17a1cc86b6dfc3547fa$"
+          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261215.qcow2.sha256",
+          "checksum_regex": "^2a16379c1e9de0cd8eefedd6e63bcc454a3e8b7c64d10b1c105369e68ae386c9$"
         }
       ]
     },
@@ -164,14 +164,14 @@
             "latest"
           ],
           "arch": "amd64",
-          "url": "https://cloud.debian.org/images/cloud/trixie/20261209-2687/debian-13-genericcloud-amd64-20261209-2687.qcow2",
+          "url": "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-amd64-20261217-2695.qcow2",
           "checksum_type": "sha512",
-          "checksum": "5edd7292735159fc16780bd3a4316e35a3efd1cfd0bf4f8696ebb59142c764d793a4b274bbae704c7cf63b8de8dc8bff03ac8ec2c4f6e1d5e7bd0d13607afb9b",
-          "size_bytes": 343736320,
-          "size": "327.8 MB",
+          "checksum": "95353a3ba8480eb3560ccbb6cff82738d9d0fb066cc30fff9ce8d6978468f8cb82d5b935b8f150d3f481f33dba62be6b2236e7a79111e33569762269867a2e42",
+          "size_bytes": 341835776,
+          "size": "326.0 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20261209-2687/SHA512SUMS",
-          "checksum_regex": "debian-13-genericcloud-amd64-20261209-2687\\.qcow2"
+          "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20261217-2695/SHA512SUMS",
+          "checksum_regex": "debian-13-genericcloud-amd64-20261217-2695\\.qcow2"
         },
         {
           "version": "12",
@@ -180,14 +180,14 @@
             "oldstable"
           ],
           "arch": "amd64",
-          "url": "https://cloud.debian.org/images/cloud/bookworm/20261209-2687/debian-12-genericcloud-amd64-20261209-2687.qcow2",
+          "url": "https://cloud.debian.org/images/cloud/bookworm/20261217-2695/debian-12-genericcloud-amd64-20261217-2695.qcow2",
           "checksum_type": "sha512",
-          "checksum": "b2d62a18c4b9101f7c554b23488933d8bd7dffcfc5c0da3126b541601381bab4cd63fd12c75b25dd1cd3fbbcc43a98f796815daedd8f0e73c96e504c047292ab",
-          "size_bytes": 347144192,
-          "size": "331.1 MB",
+          "checksum": "13fdbdd402156a8ba32e985c5fdf25288d6be4e0adb24a99ae3201335d0ccc960cdb484dcb9378ed7706cf56f3294bba74a4e81e2def278f3e7881abbd16d368",
+          "size_bytes": 348520960,
+          "size": "332.4 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud.debian.org/images/cloud/bookworm/20261209-2687/SHA512SUMS",
-          "checksum_regex": "debian-12-genericcloud-amd64-20261209-2687\\.qcow2"
+          "checksum_url": "https://cloud.debian.org/images/cloud/bookworm/20261217-2695/SHA512SUMS",
+          "checksum_regex": "debian-12-genericcloud-amd64-20261217-2695\\.qcow2"
         },
         {
           "version": "13",
@@ -197,14 +197,14 @@
             "latest"
           ],
           "arch": "arm64",
-          "url": "https://cloud.debian.org/images/cloud/trixie/20261209-2687/debian-13-genericcloud-arm64-20261209-2687.qcow2",
+          "url": "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-arm64-20261217-2695.qcow2",
           "checksum_type": "sha512",
-          "checksum": "ecb250c842fa90a6053f0c7c6967e114337b49cd293d5cca2bf2ae2944de706b18d7f2f32f7b8ed54fb73357c14609c8dea4314f5a0c79b5cf6835bcf72a4911",
-          "size_bytes": 337117184,
-          "size": "321.5 MB",
+          "checksum": "d9edec26f04bb196caa6d49e351be5b2b1e34db01cfb954b4a70da605b4c64e2128b7520c8ca25e226da2c504ca56c35df186c3ee62368aa62b5a615c283135c",
+          "size_bytes": 339214336,
+          "size": "323.5 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20261209-2687/SHA512SUMS",
-          "checksum_regex": "debian-13-genericcloud-arm64-20261209-2687\\.qcow2"
+          "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20261217-2695/SHA512SUMS",
+          "checksum_regex": "debian-13-genericcloud-arm64-20261217-2695\\.qcow2"
         },
         {
           "version": "12",
@@ -213,14 +213,14 @@
             "oldstable"
           ],
           "arch": "arm64",
-          "url": "https://cloud.debian.org/images/cloud/bookworm/20261209-2687/debian-12-genericcloud-arm64-20261209-2687.qcow2",
+          "url": "https://cloud.debian.org/images/cloud/bookworm/20261217-2695/debian-12-genericcloud-arm64-20261217-2695.qcow2",
           "checksum_type": "sha512",
-          "checksum": "d0d422721265b17f46563cbf02f9ee0b58662619f6502dd4fb79933d7f67514ba6bea67f4c92461161e348a67d6c65892962cf20e59301455849d253922d5069",
-          "size_bytes": 342425600,
-          "size": "326.6 MB",
+          "checksum": "6222af86c153874ab682f2b9f440934eff3f15a4cc1e0066f85339d05bd3a9f871de21935fe4be91a16b4738e3edf3659f0c4ebe5e722f4f96cd44842af8828c",
+          "size_bytes": 341311488,
+          "size": "325.5 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud.debian.org/images/cloud/bookworm/20261209-2687/SHA512SUMS",
-          "checksum_regex": "debian-12-genericcloud-arm64-20261209-2687\\.qcow2"
+          "checksum_url": "https://cloud.debian.org/images/cloud/bookworm/20261217-2695/SHA512SUMS",
+          "checksum_regex": "debian-12-genericcloud-arm64-20261217-2695\\.qcow2"
         }
       ]
     },
@@ -236,14 +236,14 @@
             "latest"
           ],
           "arch": "amd64",
-          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/cloud/alpine-3.25.0-x86_64-cloudinit-r0.qcow2",
+          "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/cloud/alpine-3.25.1-x86_64-cloudinit-r0.qcow2",
           "checksum_type": "sha512",
-          "checksum": "af5290eea096885627ee65ec2642cdcf5fcd7737dfc0cb6c2bf5a7a4089639ba9d49a6f07fe535f87715f5efa687403474017d75e219bb505bc0b838697d22b2",
-          "size_bytes": 160235520,
-          "size": "152.8 MB",
+          "checksum": "4d63904efaf98fa2ac46b15a5ba5260e961e8638c328705ff410aa7246211d4c68c91b736d2a442b562cf3521ea7428b107a08d97b7de60db2610db8fd5bf641",
+          "size_bytes": 172359680,
+          "size": "164.4 MB",
           "format": "qcow2",
-          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/cloud/alpine-3.25.0-x86_64-cloudinit-r0.qcow2.sha512",
-          "checksum_regex": "^af5290eea096885627ee65ec2642cdcf5fcd7737dfc0cb6c2bf5a7a4089639ba9d49a6f07fe535f87715f5efa687403474017d75e219bb505bc0b838697d22b2$"
+          "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/cloud/alpine-3.25.1-x86_64-cloudinit-r0.qcow2.sha512",
+          "checksum_regex": "^4d63904efaf98fa2ac46b15a5ba5260e961e8638c328705ff410aa7246211d4c68c91b736d2a442b562cf3521ea7428b107a08d97b7de60db2610db8fd5bf641$"
         },
         {
           "version": "3.24",
