@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-23T15:26:55.568853669Z",
+  "updated_at": "2026-12-24T15:20:24.708084947Z",
   "images": [
     {
       "name": "ubuntu",
@@ -111,19 +111,19 @@
       "homepage": "https://get.opensuse.org/tumbleweed/",
       "versions": [
         {
-          "version": "Snapshot20261221",
+          "version": "Snapshot20261222",
           "aliases": [
             "Latest"
           ],
           "arch": "amd64",
-          "url": "https://opensuse.mirror.net.za/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261221.qcow2",
+          "url": "https://ftp.rnl.tecnico.ulisboa.pt/pub/opensuse/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261222.qcow2",
           "checksum_type": "sha256",
-          "checksum": "79fcb851cb84e67f644559b48cede7806fa35de3ca29bda75f800080d3a51d5c",
-          "size_bytes": 318151168,
-          "size": "303.4 MB",
+          "checksum": "c30220dae20b04c9e27200297689271ecd95057590af34d77542e406167dd766",
+          "size_bytes": 318292992,
+          "size": "303.5 MB",
           "format": "qcow2",
-          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261221.qcow2.sha256",
-          "checksum_regex": "^79fcb851cb84e67f644559b48cede7806fa35de3ca29bda75f800080d3a51d5c$"
+          "checksum_url": "https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-1.0.0-Cloud-Snapshot20261222.qcow2.sha256",
+          "checksum_regex": "^c30220dae20b04c9e27200297689271ecd95057590af34d77542e406167dd766$"
         }
       ]
     },
@@ -134,19 +134,19 @@
       "homepage": "https://www.kali.org/",
       "versions": [
         {
-          "version": "2026.3",
+          "version": "2026.4",
           "aliases": [
             "latest"
           ],
           "arch": "amd64",
-          "url": "https://kali.download/cloud-images/kali-2026.3/kali-linux-2026.3-cloud-genericcloud-amd64.tar.xz",
+          "url": "https://kali.download/cloud-images/kali-2026.4/kali-linux-2026.4-cloud-genericcloud-amd64.tar.xz",
           "checksum_type": "sha256",
-          "checksum": "087a9c43b6082b0a6aae666debe26c9edf6e3960a90952fc94720e755d628e58",
-          "size_bytes": 252325828,
-          "size": "240.6 MB",
+          "checksum": "88b9117a6de9b9ec909a72284bbad96e3922cc6680d19226800c570639bb1cc6",
+          "size_bytes": 252213476,
+          "size": "240.5 MB",
           "format": "raw",
-          "checksum_url": "https://kali.download/cloud-images/kali-2026.3/SHA256SUMS",
-          "checksum_regex": "kali-linux-2026.3-cloud-genericcloud-amd64.tar.xz"
+          "checksum_url": "https://kali.download/cloud-images/kali-2026.4/SHA256SUMS",
+          "checksum_regex": "kali-linux-2026.4-cloud-genericcloud-amd64.tar.xz"
         }
       ]
     },
