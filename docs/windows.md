@@ -38,9 +38,9 @@ from cross-compilation and ARM guest emulation on Linux.
 ## Choose an installer
 
 Use the [PowerShell installer](../installers/README.md#binary-installers),
-[Scoop or npm](../installers/README.md#package-managers). For WinGet, the
-`Josepavese.Nido` submission is awaiting Microsoft review; see the
-[availability check and install commands](../installers/README.md#winget-windows).
+[Scoop or npm](../installers/README.md#package-managers), or
+`winget install --id Josepavese.Nido --exact`; see the
+[WinGet notes](../installers/README.md#winget-windows).
 For an AI client, see [MCP catalogs and client installation](../installers/README.md#mcp-catalogs-and-client-installation).
 
 ## Installer Behavior

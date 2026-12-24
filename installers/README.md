@@ -49,7 +49,7 @@ review it, then execute the saved file.
 | npm without global install | `npx -y nido-mcp version` for the CLI; `npx -y nido-mcp mcp` for an MCP client |
 | Homebrew, macOS / Linux | `brew install Josepavese/nido/nido` |
 | Scoop, Windows | Add `https://github.com/Josepavese/scoop-nido` as bucket `nido`, then `scoop install nido` |
-| WinGet, Windows | `Josepavese.Nido`; [check availability below](#winget-windows) while Microsoft reviews the initial package |
+| WinGet, Windows | `winget install --id Josepavese.Nido --exact`; QEMU is installed as a package dependency |
 | APT, Debian / Ubuntu | [Nido APT repository](#apt-debian--ubuntu) → `sudo apt-get install nido` |
 | DNF, Fedora / RHEL | [Nido DNF repository](#dnf-fedora--rhel) → `sudo dnf install nido` |
 | Container, Docker / Podman | `docker run -i --rm --device /dev/kvm --group-add "$(stat -c %g /dev/kvm)" -v nido-home:/home/nido/.nido ghcr.io/josepavese/nido mcp` |
@@ -133,24 +133,20 @@ automatically. Install QEMU first (`sudo dnf install qemu-kvm qemu-img`) and run
 
 ### WinGet (Windows)
 
-The `Josepavese.Nido` package has been submitted to the community repository:
-[Microsoft review](https://github.com/microsoft/winget-pkgs/pull/460843).
-The CLA and package validation have passed; initial publication still requires
-moderator approval. Check whether the package has reached your WinGet catalog:
-
-```powershell
-winget search --id Josepavese.Nido --exact
-```
-
-Once it appears, install or upgrade it with:
+`Josepavese.Nido` is published in the community repository; the initial
+submission ([microsoft/winget-pkgs#460843](https://github.com/microsoft/winget-pkgs/pull/460843))
+was accepted on 2026-12-14. Install or upgrade it with:
 
 ```powershell
 winget install --id Josepavese.Nido --exact
 winget upgrade --id Josepavese.Nido --exact
 ```
 
-While that review is pending, use the PowerShell installer, Scoop or npm.
-QEMU remains a host prerequisite, whichever Nido channel you choose.
+The manifest declares QEMU as a package dependency
+(`SoftwareFreedomConservancy.QEMU`), so WinGet installs it when missing.
+Manifest updates run from the release workflow; the WinGet catalog can lag the
+latest GitHub release between releases. QEMU remains a host prerequisite,
+whichever Nido channel you choose.
 
 ## MCP catalogs and client installation
 

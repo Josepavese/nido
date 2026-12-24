@@ -20,7 +20,7 @@ also listed in Glama's directory with local installation instructions and ships
 an MCPB bundle. A Glama-hosted deployment runs in a separate environment and
 cannot manage your computer's VM inventory; configure the local process below.
 See [installation channels and MCP catalogs](../installers/README.md#mcp-catalogs-and-client-installation),
-including [WinGet availability](../installers/README.md#winget-windows).
+including [WinGet install commands](../installers/README.md#winget-windows).
 
 ## Configure a client
 

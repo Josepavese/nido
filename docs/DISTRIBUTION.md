@@ -25,7 +25,7 @@ incremental.
 | **Nix flake** (in repo) | `flake.nix` builds from source with `buildGoModule` and wraps QEMU; `Nix flake` CI job builds it on flake/Go changes | none | none | Live: `nix run github:Josepavese/nido`; version read from `CHANGELOG.md`, so tags track automatically. Nixpkgs packaging stays out of scope (§3). |
 | **Official MCP Registry** | `mcp-publisher login github-oidc` + `publish` | GitHub OIDC (`id-token: write`) | none | Live: [`io.github.Josepavese/nido`](https://registry.modelcontextprotocol.io/); every tag adds an immutable version. Runs **after** npm and waits for the npm version to appear (publish-time scanning is asynchronous, so the registry validation otherwise races the publish). |
 | **npm** `nido-mcp` | launcher in [`npm/`](../npm), downloads + verifies the release binary lazily | npm trusted publishing (OIDC) | repo variable `NPM_TRUSTED_PUBLISHER=true` + npm trusted-publisher config | Live: [`nido-mcp`](https://www.npmjs.com/package/nido-mcp) with the `latest` dist-tag; every release publishes with provenance, no token stored (§2.4). |
-| **WinGet** | `vedantmgoyal9/winget-releaser` updates the manifest | classic PAT (`public_repo`) | `WINGET_TOKEN` | `Josepavese.Nido` 4.9.0 is submitted and **fully validated** ([microsoft/winget-pkgs#460843](https://github.com/microsoft/winget-pkgs/pull/460843): 10/10 checks green, CLA signed, token configured); only community-moderator merge remains. Updates automate once merged. |
+| **WinGet** | `vedantmgoyal9/winget-releaser` updates the manifest | classic PAT (`public_repo`) | `WINGET_TOKEN` | **Live:** `Josepavese.Nido` accepted 2026-12-14 ([microsoft/winget-pkgs#460843](https://github.com/microsoft/winget-pkgs/pull/460843)); initial manifest 4.9.0, update to 4.12.0 submitted in [microsoft/winget-pkgs#516165](https://github.com/microsoft/winget-pkgs/pull/516165). Future releases update the manifest automatically. |
 | **Scoop** (companion bucket) | [`Josepavese/scoop-nido`](https://github.com/Josepavese/scoop-nido) Excavator rewrites `bucket/nido.json` | `GITHUB_TOKEN` of the bucket | none | Live, zero secrets; polled every 4 hours; the dated verification below records tested versions. The release job can also push immediately when `SCOOP_BUCKET_TOKEN` exists. |
 | **AUR** `nido-bin` | PKGBUILD rendered from `distribution/aur/`, pushed by CI | AUR account + SSH key | `AUR_SSH_PRIVATE_KEY`, `AUR_USERNAME`, `AUR_EMAIL` | **Blocked upstream:** the registration page was checked on 2026-10-25 and confirms registrations are closed, with no manual queue. No maintainer account exists yet. Configure the channel after registration reopens; do not script registration retries. The `-bin` template covers x86_64 and aarch64; publication is still blocked. |
 | **Homebrew** (companion tap) | [`Josepavese/homebrew-nido`](https://github.com/Josepavese/homebrew-nido) cron renders the formula | `GITHUB_TOKEN` of the tap | none | Live, zero secrets; polled every 6 hours; the dated verification below records tested versions. |
@@ -238,29 +238,32 @@ own secret here.
 
 ### 2.5 WinGet
 
-1. The fork `Josepavese/winget-pkgs` exists and the manifest PR carries
-   `Josepavese.Nido` 4.9.0 with the **1.12.0** manifest schema:
-   [microsoft/winget-pkgs#460843](https://github.com/microsoft/winget-pkgs/pull/460843).
-   The Microsoft CLA is signed and all ten validation checks are green
-   (`Validation-Completed`, `Azure-Pipeline-Passed`); only community-moderator
-   approval remains, which can take days for a new portable package. An earlier
-   submission ([#460549](https://github.com/microsoft/winget-pkgs/pull/460549))
-   was closed as empty after a bad rebase and is superseded.
-2. `WINGET_TOKEN` is configured: a **classic** PAT with `public_repo`
-   (fine-grained tokens are not supported by the tooling) that lets
-   `winget-releaser` push the fork branch and open the update PR on every
-   release. Rotate it before it expires.
+**Live since 2026-12-14.** The initial `Josepavese.Nido` 4.9.0 manifest
+([microsoft/winget-pkgs#460843](https://github.com/microsoft/winget-pkgs/pull/460843))
+passed the Microsoft CLA and all ten validation checks, was accepted by a
+community moderator, and the WinGet publish pipeline completed. The accepted
+manifest declares the `SoftwareFreedomConservancy.QEMU` runtime dependency and
+links the [privacy policy](PRIVACY.md). An earlier submission
+([#460549](https://github.com/microsoft/winget-pkgs/pull/460549)) was closed as
+empty after a bad rebase and was superseded.
 
-The release workflow checks whether the initial package exists upstream before
-invoking the update action. While the first PR awaits moderation, it records
-**pending**, not a successful publication. API errors other than a missing
-package remain errors. After the first merge, `winget upgrade Josepavese.Nido`
-follows subsequent releases automatically.
+The 4.12.0 release (2026-12-08) predates the initial acceptance, so its
+release-time update was skipped; the manifest update to 4.12.0 is submitted in
+[microsoft/winget-pkgs#516165](https://github.com/microsoft/winget-pkgs/pull/516165).
+From the next release onward, `WINGET_TOKEN` (a **classic** PAT with
+`public_repo`; fine-grained tokens are not supported by the tooling) lets
+`winget-releaser` push the fork branch and open the update PR on every release.
+Rotate it before it expires.
 
-The validated manifests in the WinGet PR, and then `microsoft/winget-pkgs`, own
-the package definition. The obsolete in-repo bootstrap copy has been removed;
-release automation reads the upstream definition instead of maintaining a
-second versioned snapshot. No new CLA signature or token is needed now.
+The release workflow checks whether the package exists upstream before invoking
+the update action; only a missing package is recorded as **pending**, while
+other API errors fail. `winget upgrade Josepavese.Nido` follows subsequent
+releases automatically.
+
+The manifests in `microsoft/winget-pkgs` own the package definition. The
+obsolete in-repo bootstrap copy has been removed; release automation reads the
+upstream definition instead of maintaining a second versioned snapshot. No new
+CLA signature or token is needed now.
 
 ### 2.6 AUR
 

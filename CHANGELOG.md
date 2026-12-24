@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   credentials are handled, retention/deletion, the absence of telemetry, and
   third-party providers. Linked from the README and documentation index.
 
+### Changed
+
+- Document `Josepavese.Nido` as live on WinGet with install and upgrade
+  commands (initial 4.9.0 manifest accepted on 2026-12-14), the declared
+  `SoftwareFreedomConservancy.QEMU` dependency, and automated release updates.
+
 ### Fixed
 
 - Run the required macOS CI check on `macos-15-intel` instead of the
