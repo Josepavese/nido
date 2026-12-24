@@ -16,10 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Retry `Cross-Platform CI` runs whose hosted job was cancelled before acquiring
-  a runner (GitHub macOS arm64 capacity constraints) instead of leaving required
-  checks, PRs and registry auto-merge blocked. Real failures, timeouts,
-  superseded commits and manual cancellations are never retried.
+- Run the required macOS CI check on `macos-15-intel` instead of the
+  capacity-constrained `macos-latest` arm64 pool, and retry hosted jobs that
+  GitHub cancels before assigning a runner instead of leaving required checks,
+  PRs and registry auto-merge blocked. Real failures, timeouts, superseded
+  commits and manual cancellations are never retried.
 
 ## [4.12.0] - 2026-12-08 "Spacious Nest"
 

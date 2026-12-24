@@ -17,15 +17,16 @@ This document outlines the tools and processes for managing the Nido repository,
 ## 🚦 CI reliability
 
 `Cross-Platform CI` runs the Ubuntu, macOS and Windows checks required by branch
-protection. GitHub-hosted `macos-latest` (arm64) capacity shortages can cancel a
-queued job after about 15 minutes before any runner is assigned ("The job was
-not acquired by Runner of type hosted even after multiple attempts"); the run
-then fails without executing a step.
+protection. GitHub's hosted `macos-latest` (arm64) pool has repeatedly cancelled
+queued jobs after about 15 minutes before any runner was assigned ("The job was
+not acquired by Runner of type hosted even after multiple attempts"), so the
+required macOS check runs on `macos-15-intel`, whose standard hosted pool
+remains available. Revisit arm64 coverage when GitHub's arm64 capacity recovers.
 
 `bin/retry-unacquired-runner.sh`, invoked by the `Retry unacquired hosted jobs`
-workflow when `Cross-Platform CI` completes, re-runs only those never-started
-jobs, with a maximum of four attempts in total. It never retries real failures,
-timeouts, superseded commits or manual cancellations. If the budget is
+workflow when `Cross-Platform CI` completes, re-runs only never-started hosted
+jobs on any OS, with a maximum of four attempts in total. It never retries real
+failures, timeouts, superseded commits or manual cancellations. If the budget is
 exhausted, re-run manually with `gh run rerun <run-id> --failed` or dispatch the
 workflow with the run id. Registry auto-merge and required checks resume as soon
 as the retried run passes.
