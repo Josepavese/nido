@@ -106,8 +106,9 @@ Install QEMU first (`qemu-system-x86 qemu-utils` / `qemu-kvm qemu-img`), then ru
 **Nix**: `nix run github:Josepavese/nido` builds the current source and brings
 its own QEMU; see [the installers guide](installers/README.md#nix-flake-from-source).
 
-**WinGet**: `Josepavese.Nido` is awaiting Microsoft review. See
-[availability and commands](installers/README.md#winget-windows).
+**WinGet**: install with `winget install --id Josepavese.Nido --exact`; QEMU is
+declared as a package dependency. See
+[WinGet notes](installers/README.md#winget-windows).
 
 For MCP clients, use `npx -y nido-mcp mcp`, discover
 `io.github.Josepavese/nido` in the **Official MCP Registry**, browse the **Glama**
