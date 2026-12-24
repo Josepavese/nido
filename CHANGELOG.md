@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   credentials are handled, retention/deletion, the absence of telemetry, and
   third-party providers. Linked from the README and documentation index.
 
+### Fixed
+
+- Retry `Cross-Platform CI` runs whose hosted job was cancelled before acquiring
+  a runner (GitHub macOS arm64 capacity constraints) instead of leaving required
+  checks, PRs and registry auto-merge blocked. Real failures, timeouts,
+  superseded commits and manual cancellations are never retried.
+
 ## [4.12.0] - 2026-12-08 "Spacious Nest"
 
 ### Added

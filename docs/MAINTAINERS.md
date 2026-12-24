@@ -14,6 +14,24 @@ This document outlines the tools and processes for managing the Nido repository,
 
 ---
 
+## 🚦 CI reliability
+
+`Cross-Platform CI` runs the Ubuntu, macOS and Windows checks required by branch
+protection. GitHub-hosted `macos-latest` (arm64) capacity shortages can cancel a
+queued job after about 15 minutes before any runner is assigned ("The job was
+not acquired by Runner of type hosted even after multiple attempts"); the run
+then fails without executing a step.
+
+`bin/retry-unacquired-runner.sh`, invoked by the `Retry unacquired hosted jobs`
+workflow when `Cross-Platform CI` completes, re-runs only those never-started
+jobs, with a maximum of four attempts in total. It never retries real failures,
+timeouts, superseded commits or manual cancellations. If the budget is
+exhausted, re-run manually with `gh run rerun <run-id> --failed` or dispatch the
+workflow with the run id. Registry auto-merge and required checks resume as soon
+as the retried run passes.
+
+---
+
 ## 🌍 Registry Management
 
 Nido uses an automated system to keep its image catalog fresh.
