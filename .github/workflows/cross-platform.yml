@@ -21,7 +21,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # Hosted macos-latest (arm64) capacity shortages cancel queued jobs
+        # before a runner is assigned; the Intel pool stays available. Revisit
+        # arm64 when capacity recovers. See docs/MAINTAINERS.md "CI reliability".
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
 
     steps:
       - name: Prefer LF checkout on Windows

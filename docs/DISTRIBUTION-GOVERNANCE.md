@@ -39,7 +39,7 @@ repositories' cron jobs.
 | Every release | inspect per-job results and read the published versions back; container/package smoke checks are non-blocking, so warnings need explicit reconciliation | Actions run for the tag |
 | Quarterly | re-read `DISTRIBUTION.md` §3 (dropped channels), check PAT/secret expiry, confirm Pages and keyring are live, close stale submission PRs | this file + `DISTRIBUTION.md` |
 | Before 2029-10-24 | rotate the package signing key: new key, new keyring file name, update `signed-by=`/`gpgkey=` and `PACKAGES_GPG_KEY`, keep the old keyring published for one cycle | `DISTRIBUTION.md` §2.10 |
-| On GitHub plan changes | confirm Actions minutes/quota still cover macOS/Windows jobs; their three OS checks are required by branch protection | repo settings |
+| On GitHub plan changes | confirm Actions minutes/quota still cover macOS/Windows jobs; their three OS checks are required by branch protection, the macOS check uses the available `macos-15-intel` pool, and `Retry unacquired hosted jobs` re-runs any hosted job GitHub cancelled before assigning a runner (see `MAINTAINERS.md`) | repo settings |
 
 ## 3. Release-day contract
 

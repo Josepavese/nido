@@ -1,0 +1,39 @@
+name: Retry unacquired hosted jobs
+
+on:
+  workflow_run:
+    workflows: ["Cross-Platform CI"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Cross-Platform CI run id to inspect and retry"
+        required: true
+        type: string
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: retry-unacquired-${{ github.event_name == 'workflow_dispatch' && inputs.run_id || github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    name: Retry hosted jobs that never started
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout retry script
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: bin/retry-unacquired-runner.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Retry unacquired runner cancellations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id || github.event.workflow_run.id }}
+        run: bash bin/retry-unacquired-runner.sh "$RUN_ID"
