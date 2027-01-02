@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2027-01-01T16:17:58.942540013Z",
+  "updated_at": "2027-01-02T14:59:56.414277075Z",
   "images": [
     {
       "name": "ubuntu",
@@ -164,14 +164,14 @@
             "latest"
           ],
           "arch": "amd64",
-          "url": "https://cloud.debian.org/images/cloud/trixie/20261231-2709/debian-13-genericcloud-amd64-20261231-2709.qcow2",
+          "url": "https://cloud.debian.org/images/cloud/trixie/20270102-2711/debian-13-genericcloud-amd64-20270102-2711.qcow2",
           "checksum_type": "sha512",
-          "checksum": "4ed4ca0324d7467c10414767eb175df9f72e8e848c3d5fcc708de1809980fadbda640d108b25124ec2b575391229f24392d95e6ee3c7f4039f7c42dbf70ab4cd",
-          "size_bytes": 342753280,
-          "size": "326.9 MB",
+          "checksum": "d5a0d84ba45c52a6c0a670c7a306bf3550ede93855e9a0dad2a995931328333b6344053af9e1fc0ccc215c6435b88ccbf88ec7122764eb2e00c2c0976d510873",
+          "size_bytes": 344260608,
+          "size": "328.3 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20261231-2709/SHA512SUMS",
-          "checksum_regex": "debian-13-genericcloud-amd64-20261231-2709\\.qcow2"
+          "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20270102-2711/SHA512SUMS",
+          "checksum_regex": "debian-13-genericcloud-amd64-20270102-2711\\.qcow2"
         },
         {
           "version": "12",
@@ -197,14 +197,14 @@
             "latest"
           ],
           "arch": "arm64",
-          "url": "https://cloud.debian.org/images/cloud/trixie/20261231-2709/debian-13-genericcloud-arm64-20261231-2709.qcow2",
+          "url": "https://cloud.debian.org/images/cloud/trixie/20270102-2711/debian-13-genericcloud-arm64-20270102-2711.qcow2",
           "checksum_type": "sha512",
-          "checksum": "de0b8fb0fecd1b157307c6be5cd1dc75422e16b3663be3ac8a36063c0d42c4bdb89977c4d2c5946baa679c3afa02cce6327117608ae794127b68f981494493f7",
-          "size_bytes": 338427904,
-          "size": "322.8 MB",
+          "checksum": "0ea1b56cbfd21e39091fb9ddcaf2828c53141a2e6bc9b9dbd80cc3951c14f1d8b77111ecab1c01fa42fe48c31f5d27e671f18e54199aa4a6fa114fe69915f64b",
+          "size_bytes": 337510400,
+          "size": "321.9 MB",
           "format": "qcow2",
-          "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20261231-2709/SHA512SUMS",
-          "checksum_regex": "debian-13-genericcloud-arm64-20261231-2709\\.qcow2"
+          "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20270102-2711/SHA512SUMS",
+          "checksum_regex": "debian-13-genericcloud-arm64-20270102-2711\\.qcow2"
         },
         {
           "version": "12",
